@@ -1,8 +1,8 @@
-# multi-CyberSecurity v4.8.0
+# multi-CyberSecurity v4.8.1
 
 > AI 驱动的网络安全技能框架 — 融合 MITRE ATT&CK + NIST CSF 标准
 
-[![version](https://img.shields.io/badge/version-v4.8.0-blue)](../../releases/latest)
+[![version](https://img.shields.io/badge/version-v4.8.1-blue)](../../releases/latest)
 [![技能数量](https://img.shields.io/badge/skills-199-blue)](skills_index.json)
 [![ATT&CK覆盖](https://img.shields.io/badge/ATT%26CK-97%20techniques-green)](mappings/attack-navigator-layer.json)
 [![MIT License](https://img.shields.io/badge/license-Apache--2.0-yellow)](LICENSE)

@@ -148,10 +148,10 @@
 ## 📜 许可证
 
 所有子仓库均使用各自的开源许可证：
-- Claude-BugHunter: 专用许可证 (见 [LICENSE](external/Claude-BugHunter/LICENSE))
-- Anthropic-Cybersecurity-Skills: Apache 2.0 (见 [LICENSE](external/Anthropic-Cybersecurity-Skills/LICENSE))
+- Claude-BugHunter: 专用许可证 (见 [LICENSE](external/skills/Claude-BugHunter/LICENSE))
+- Anthropic-Cybersecurity-Skills: Apache 2.0 (见 [LICENSE](external/skills/Anthropic-Cybersecurity-Skills/LICENSE))
 - CodeGraph: 独立许可证
-- reverse-skill: MIT (见 [LICENSE](external/reverse-skill/LICENSE))
+- reverse-skill: MIT (见 [LICENSE](external/skills/reverse-skill/LICENSE))
 - 其他: 各自仓库 LICENSE 文件
 
 ---

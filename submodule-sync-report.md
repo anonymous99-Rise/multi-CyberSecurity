@@ -7,10 +7,10 @@
 
 | 子模块 | 当前版本 | 远程版本 | 状态 |
 |--------|----------|----------|------|
-| `external/AboutSecurity` | `c9c5d2b` | `origin/` | ✅ 已更新 |
-| `external/agency-agents` | `9f3e401` | `9f3e401` | ✅ 已更新 |
-| `external/agency-agents-zh` | `9ddd3cc` | `9ddd3cc` | ✅ 已更新 |
-| `external/reverse-skill` | `9ec6037` | `9ec6037` | ✅ 已更新 |
+| `external/knowledge/AboutSecurity` | `c9c5d2b` | `origin/` | ✅ 已更新 |
+| `external/integrations/agency-agents` | `9f3e401` | `9f3e401` | ✅ 已更新 |
+| `external/integrations/agency-agents-zh` | `9ddd3cc` | `9ddd3cc` | ✅ 已更新 |
+| `external/skills/reverse-skill` | `9ec6037` | `9ec6037` | ✅ 已更新 |
 | `vendor/codegraph` | `e76a355` | `e76a355` | ✅ 已更新 |
 
 ---

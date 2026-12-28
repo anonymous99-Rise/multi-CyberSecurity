@@ -192,7 +192,7 @@ def generate_dsh_manifests(skill_library_path, output_path):
     preset = (
         "# DSH preset 元数据示例\n"
         "# 完整组合行（persona / tool-bash / tool-fs / skill-filesystem /\n"
-        "# tool-subagent / pentest）参考 external/dsh-pentest/preset/pentest/agent.cordis.yml\n"
+        "# tool-subagent / pentest）参考 external/integrations/dsh-pentest/preset/pentest/agent.cordis.yml\n"
         "name: 网络安全评估\n"
         "description: multi-CyberSecurity 8 阶段审计流水线（授权范围使用）\n"
     )

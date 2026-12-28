@@ -33,17 +33,17 @@ git clone --recursive <repo>
 dsh plugin --profile web add https://github.com/howmp/dsh-pentest/releases/latest/download/dsh-pentest.tar.gz
 
 # 3. 或从本仓库子仓库本地安装
-dsh plugin --profile web add file:./external/dsh-pentest
+dsh plugin --profile web add file:./external/integrations/dsh-pentest
 # 无限四代红队插件：执行其安装脚本
-pwsh ./external/dsh-infinite-gen-4/install.ps1   # Windows
-bash ./external/dsh-infinite-gen-4/install.sh    # Linux/macOS
+pwsh ./external/integrations/dsh-infinite-gen-4/install.ps1   # Windows
+bash ./external/integrations/dsh-infinite-gen-4/install.sh    # Linux/macOS
 ```
 
 详见 [HARNESS.md](HARNESS.md)。
 
 ## 与其他平台配置包的关系
 
-`.dsh/` 与 `.hermes/`、`.openclaw/`、`.trae/` 同级，是 multi-CyberSecurity 的**平台适配层**：同一份 39 分类技能库与 8 阶段审计流水线，按各平台的加载约定提供不同的入口形态。DSH 的特点是插件/preset 化程度最高——除本配置包外，还可通过 `external/dsh-pentest` 与 `external/dsh-infinite-gen-4` 获得**可安装的运行时插件**。
+`.dsh/` 与 `.hermes/`、`.openclaw/`、`.trae/` 同级，是 multi-CyberSecurity 的**平台适配层**：同一份 39 分类技能库与 8 阶段审计流水线，按各平台的加载约定提供不同的入口形态。DSH 的特点是插件/preset 化程度最高——除本配置包外，还可通过 `external/integrations/dsh-pentest` 与 `external/integrations/dsh-infinite-gen-4` 获得**可安装的运行时插件**。
 
 ## Usage
 

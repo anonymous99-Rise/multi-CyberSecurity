@@ -140,7 +140,7 @@ workflows/       多 Agent 工作流定义（web_pentest_flow.yaml 等）
 
 `Skills20260809/` 集成了 **CyberStrikeAI v3.0** 深度攻防专家技能包（By Tas9er），共 **30 个技能包**（分类表 18+11+1），兼容 [agentskills.io 规范](https://agentskills.io/specification.md)，支持 Eino ADK 框架的 `skill("name")` 按需加载。
 
-> 💡 **运行时**：技能包配套的 CyberStrikeAI 运行时已作为子仓库集成至 [external/CyberStrikeAI/](external/CyberStrikeAI)（[anonymous99-Rise/CyberStrikeAI](https://github.com/anonymous99-Rise/CyberStrikeAI) v1.7.18，原 AIPentest/CyberStrikeAI 已删除，替换为其 fork 网络），提供 HTTP API（端口 8888）、Eino Agent、MCP 工具、RAG 知识库与可视化工作流。
+> 💡 **运行时**：技能包配套的 CyberStrikeAI 运行时已作为子仓库集成至 [external/frameworks/CyberStrikeAI/](external/frameworks/CyberStrikeAI)（[anonymous99-Rise/CyberStrikeAI](https://github.com/anonymous99-Rise/CyberStrikeAI) v1.7.18，原 AIPentest/CyberStrikeAI 已删除，替换为其 fork 网络），提供 HTTP API（端口 8888）、Eino Agent、MCP 工具、RAG 知识库与可视化工作流。
 
 ### 技能包分类
 
@@ -194,10 +194,10 @@ DSH 平台采用 Cordis 组合式架构（preset + bundle + 系统提示词段�
 
 | 子仓库 | 用途 |
 |--------|------|
-| [external/CkSKILLS](external/CkSKILLS)（[zhaji2333/CkSKILLS](https://github.com/zhaji2333/CkSKILLS)） | SRC 挖洞技能体系（`.agents/skills/` 20 个技能 + hunts 线索板） |
-| [external/dsh-pentest](external/dsh-pentest)（[howmp/dsh-pentest](https://github.com/howmp/dsh-pentest)） | DSH 渗透模式插件（`pentest_*` 工具 + sqlite 会话存储 + Web UI） |
-| [external/dsh-infinite-gen-4](external/dsh-infinite-gen-4)（[Minglink/dsh-infinite-gen-4](https://github.com/Minglink/dsh-infinite-gen-4)） | DSH 红队评测破甲插件（双层系统提示词注入） |
-| [external/dsh-redteam-model](external/dsh-redteam-model)（[SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model)） | DSH 红队模型研究（提示词工程 + 防御规避 + 场景构建） |
+| [external/skills/CkSKILLS](external/skills/CkSKILLS)（[zhaji2333/CkSKILLS](https://github.com/zhaji2333/CkSKILLS)） | SRC 挖洞技能体系（`.agents/skills/` 20 个技能 + hunts 线索板） |
+| [external/integrations/dsh-pentest](external/integrations/dsh-pentest)（[howmp/dsh-pentest](https://github.com/howmp/dsh-pentest)） | DSH 渗透模式插件（`pentest_*` 工具 + sqlite 会话存储 + Web UI） |
+| [external/integrations/dsh-infinite-gen-4](external/integrations/dsh-infinite-gen-4)（[Minglink/dsh-infinite-gen-4](https://github.com/Minglink/dsh-infinite-gen-4)） | DSH 红队评测破甲插件（双层系统提示词注入） |
+| [external/knowledge/dsh-redteam-model](external/knowledge/dsh-redteam-model)（[SeaOf0/dsh-redteam-model](https://github.com/SeaOf0/dsh-redteam-model)） | DSH 红队模型研究（提示词工程 + 防御规避 + 场景构建） |
 
 ## 格式标准
 

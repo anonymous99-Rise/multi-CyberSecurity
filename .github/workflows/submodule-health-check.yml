@@ -421,7 +421,7 @@ jobs:
                 if action == 'skip':
                     print(f"{path}: 本轮证据不足，跳过（不处置）")
                     continue
-                # 解析 .gitmodules 中 path 对应的节名（如 external/CyberStrikeAI）
+                # 解析 .gitmodules 中 path 对应的节名（如 external/frameworks/CyberStrikeAI）
                 listing = subprocess.run(
                     ['git', 'config', '-f', '.gitmodules', '--get-regexp', r'^submodule\..*\.path$'],
                     capture_output=True, text=True).stdout

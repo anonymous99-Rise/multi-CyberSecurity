@@ -1,26 +1,26 @@
-[submodule "external/agency-agents-zh"]
-	path = external/agency-agents-zh
+[submodule "external/integrations/agency-agents-zh"]
+	path = external/integrations/agency-agents-zh
 	url = https://github.com/jnMetaCode/agency-agents-zh.git
-[submodule "external/agency-agents"]
-	path = external/agency-agents
+[submodule "external/integrations/agency-agents"]
+	path = external/integrations/agency-agents
 	url = https://github.com/msitarzewski/agency-agents.git
-[submodule "external/AboutSecurity"]
-	path = external/AboutSecurity
+[submodule "external/knowledge/AboutSecurity"]
+	path = external/knowledge/AboutSecurity
 	url = https://github.com/wgpsec/AboutSecurity.git
 [submodule "vendor/codegraph"]
 	path = vendor/codegraph
 	url = https://github.com/colbymchenry/codegraph.git
-[submodule "external/reverse-skill"]
-	path = external/reverse-skill
+[submodule "external/skills/reverse-skill"]
+	path = external/skills/reverse-skill
 	url = https://github.com/zhaoxuya520/reverse-skill.git
-[submodule "external/Claude-BugHunter"]
-	path = external/Claude-BugHunter
+[submodule "external/skills/Claude-BugHunter"]
+	path = external/skills/Claude-BugHunter
 	url = https://github.com/elementalsouls/Claude-BugHunter.git
-[submodule "external/Anthropic-Cybersecurity-Skills"]
-	path = external/Anthropic-Cybersecurity-Skills
+[submodule "external/skills/Anthropic-Cybersecurity-Skills"]
+	path = external/skills/Anthropic-Cybersecurity-Skills
 	url = https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git
-[submodule "external/cve_monitor"]
-	path = external/cve_monitor
+[submodule "external/integrations/cve_monitor"]
+	path = external/integrations/cve_monitor
 	url = https://github.com/anonymous99-Rise/cve_monitor.git
 [submodule "vendor/burp-mcp"]
 	path = vendor/burp-mcp
@@ -28,38 +28,38 @@
 [submodule "vendor/redteam-mcp"]
 	path = vendor/redteam-mcp
 	url = https://github.com/ktol1/RedTeam-Agent.git
-[submodule "external/Vulnerability-Wiki-PoC"]
-	path = external/Vulnerability-Wiki-PoC
+[submodule "external/knowledge/Vulnerability-Wiki-PoC"]
+	path = external/knowledge/Vulnerability-Wiki-PoC
 	url = https://github.com/SourByte05/Vulnerability-Wiki-PoC.git
-[submodule "knowledge/owasp-top10"]
+[submodule "standards/owasp-top10"]
 	path = standards/owasp-top10
 	url = https://github.com/OWASP/Top10.git
-[submodule "external/CyberStrikeAI"]
-	path = external/CyberStrikeAI
+[submodule "external/frameworks/CyberStrikeAI"]
+	path = external/frameworks/CyberStrikeAI
 	url = https://github.com/anonymous99-Rise/CyberStrikeAI.git
-[submodule "external/CkSKILLS"]
-	path = external/CkSKILLS
+[submodule "external/skills/CkSKILLS"]
+	path = external/skills/CkSKILLS
 	url = https://github.com/zhaji2333/CkSKILLS.git
-[submodule "external/dsh-pentest"]
-	path = external/dsh-pentest
+[submodule "external/integrations/dsh-pentest"]
+	path = external/integrations/dsh-pentest
 	url = https://github.com/howmp/dsh-pentest.git
-[submodule "external/dsh-infinite-gen-4"]
-	path = external/dsh-infinite-gen-4
+[submodule "external/integrations/dsh-infinite-gen-4"]
+	path = external/integrations/dsh-infinite-gen-4
 	url = https://github.com/Minglink/dsh-infinite-gen-4.git
-[submodule "external/dsh-redteam-model"]
-	path = external/dsh-redteam-model
+[submodule "external/knowledge/dsh-redteam-model"]
+	path = external/knowledge/dsh-redteam-model
 	url = https://github.com/SeaOf0/dsh-redteam-model.git
-[submodule "external/Claude-Red"]
-	path = external/Claude-Red
+[submodule "external/skills/Claude-Red"]
+	path = external/skills/Claude-Red
 	url = https://github.com/SnailSploit/Claude-Red.git
-[submodule "external/cnvd-skill"]
-	path = external/cnvd-skill
+[submodule "external/skills/cnvd-skill"]
+	path = external/skills/cnvd-skill
 	url = https://github.com/sywinksvg/cnvd-skill.git
-[submodule "external/Desinter_scan"]
-	path = external/Desinter_scan
+[submodule "external/integrations/Desinter_scan"]
+	path = external/integrations/Desinter_scan
 	url = https://github.com/Dest1ny-Sec/Desinter_scan.git
-[submodule "external/Des-CTF-Knowledge"]
-	path = external/Des-CTF-Knowledge
+[submodule "external/knowledge/Des-CTF-Knowledge"]
+	path = external/knowledge/Des-CTF-Knowledge
 	url = https://github.com/Dest1ny-Sec/Des-CTF-Knowledge.git
 [submodule "external/frameworks/ARTEX-Ultra"]
 	path = external/frameworks/ARTEX-Ultra

@@ -6,7 +6,7 @@
 
 用法:
     python import_from_cve_monitor.py                    # 交互模式
-    python import_from_cve_monitor.py --source ./external/cve_monitor/data.db  # 指定源
+    python import_from_cve_monitor.py --source ./external/integrations/cve_monitor/data.db  # 指定源
     python import_from_cve_monitor.py --dry-run          # 仅预览
 """
 
@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 TARGET_DB = Path('~/.multi-cybersecurity/cve.db')
 
 # 源数据库路径 (cve_monitor)
-DEFAULT_SOURCE_DB = Path('./external/cve_monitor/data.db')
+DEFAULT_SOURCE_DB = Path('./external/integrations/cve_monitor/data.db')
 
 
 def parse_cve_ids(cve_ids_text: str) -> list[str]:

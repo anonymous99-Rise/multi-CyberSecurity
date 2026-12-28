@@ -11,6 +11,7 @@
 - **新增子仓库（`external/frameworks/` 新分类）**：`ARTEX-Ultra`（自主渗透测试 AI 框架，Go+Next.js，策略门控+全程审计，AGPL-3.0，markmini1234/ARTEX-Ultra 的 fork）与 `artex-arsenal-kit`（ARTEX 官方升级套件：skills/custom-tools/MCP presets/hardening，JoasASantos）；子仓库总数 21→23；`SUBMODULE_STRATEGY.md` 增加分类规划表（frameworks/skills/knowledge/integrations），存量 21 个的目录迁移拟发版后单独 PR 执行
 - 处置健壮性（review 驱动）：搜索/commits API 瞬时失败（403/网络异常）按「证据不足」跳过本轮而非移除（fail-closed）；`ls-remote` 超时捕获；移除前检查 path 仍在索引（防基于旧 main 的决策误删）；处置记录 Issue 改用独立 `submodule-remediation` 标签（防健康报告覆写），全绿时两类 Issue 一并关闭；报告清理循环排除当日分支（防误关刚创建的报告 PR）
 - docs: 新增 `docs/ROADMAP.md`（5.x 规划：CLI 统一 / claude-mem + Obsidian 记忆与知识库体系 / framework 瘦身待决策 / 存量子仓库分类迁移状态）
+- **chore: 存量子仓库分类迁移完成**——17 个子仓库按 `frameworks` / `skills` / `knowledge` / `integrations` 四类归档到 `external/` 分类子目录（gitlink SHA 逐一核验不变，URL↔path 配对完整），全仓 **255 处引用**同步更新（docs / agents / .dsh / web 数据 / 工具脚本 / mcp-config）；`knowledge/owasp-top10` 节名修正为 `standards/owasp-top10`（对齐既有 path）；CHANGELOG 历史条目保留旧路径作历史记录。详见 `SUBMODULE_STRATEGY.md`「分类归档」
 
 ### 🐛 修复
 

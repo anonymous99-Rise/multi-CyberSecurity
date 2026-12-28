@@ -498,7 +498,7 @@ def load_all_sources() -> dict:
 
     # 2. 从 Vulnerability-Wiki-PoC 加载 (如果存在)
     wiki_paths = [
-        "D:/code_tmp/multi-CyberSecurity/external/Vulnerability-Wiki-PoC",
+        "D:/code_tmp/multi-CyberSecurity/external/knowledge/Vulnerability-Wiki-PoC",
         os.path.expanduser("~/Vulnerability-Wiki-PoC"),
     ]
 

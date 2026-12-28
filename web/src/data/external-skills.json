@@ -11,8 +11,8 @@
   "external_md_total": 10976,
   "repos": [
     {
-      "name": "external/agency-agents-zh",
-      "path": "external/agency-agents-zh",
+      "name": "external/integrations/agency-agents-zh",
+      "path": "external/integrations/agency-agents-zh",
       "url": "https://github.com/jnMetaCode/agency-agents-zh.git",
       "repo": "jnMetaCode/agency-agents-zh",
       "commit": "6b22c1e",
@@ -22,8 +22,8 @@
       "kind": "knowledge"
     },
     {
-      "name": "external/agency-agents",
-      "path": "external/agency-agents",
+      "name": "external/integrations/agency-agents",
+      "path": "external/integrations/agency-agents",
       "url": "https://github.com/msitarzewski/agency-agents.git",
       "repo": "msitarzewski/agency-agents",
       "commit": "8ae6164",
@@ -33,8 +33,8 @@
       "kind": "knowledge"
     },
     {
-      "name": "external/AboutSecurity",
-      "path": "external/AboutSecurity",
+      "name": "external/knowledge/AboutSecurity",
+      "path": "external/knowledge/AboutSecurity",
       "url": "https://github.com/wgpsec/AboutSecurity.git",
       "repo": "wgpsec/AboutSecurity",
       "commit": "c0d3a46",
@@ -55,8 +55,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/reverse-skill",
-      "path": "external/reverse-skill",
+      "name": "external/skills/reverse-skill",
+      "path": "external/skills/reverse-skill",
       "url": "https://github.com/zhaoxuya520/reverse-skill.git",
       "repo": "zhaoxuya520/reverse-skill",
       "commit": "b972ad0",
@@ -66,8 +66,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/Claude-BugHunter",
-      "path": "external/Claude-BugHunter",
+      "name": "external/skills/Claude-BugHunter",
+      "path": "external/skills/Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter.git",
       "repo": "elementalsouls/Claude-BugHunter",
       "commit": "5843d27",
@@ -77,8 +77,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/Anthropic-Cybersecurity-Skills",
-      "path": "external/Anthropic-Cybersecurity-Skills",
+      "name": "external/skills/Anthropic-Cybersecurity-Skills",
+      "path": "external/skills/Anthropic-Cybersecurity-Skills",
       "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
       "repo": "mukul975/Anthropic-Cybersecurity-Skills",
       "commit": "54a7988",
@@ -88,8 +88,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/cve_monitor",
-      "path": "external/cve_monitor",
+      "name": "external/integrations/cve_monitor",
+      "path": "external/integrations/cve_monitor",
       "url": "https://github.com/anonymous99-Rise/cve_monitor.git",
       "repo": "anonymous99-Rise/cve_monitor",
       "commit": "9b27a18",
@@ -121,8 +121,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/Vulnerability-Wiki-PoC",
-      "path": "external/Vulnerability-Wiki-PoC",
+      "name": "external/knowledge/Vulnerability-Wiki-PoC",
+      "path": "external/knowledge/Vulnerability-Wiki-PoC",
       "url": "https://github.com/SourByte05/Vulnerability-Wiki-PoC.git",
       "repo": "SourByte05/Vulnerability-Wiki-PoC",
       "commit": "0df703b",
@@ -143,8 +143,8 @@
       "kind": "knowledge"
     },
     {
-      "name": "external/CyberStrikeAI",
-      "path": "external/CyberStrikeAI",
+      "name": "external/frameworks/CyberStrikeAI",
+      "path": "external/frameworks/CyberStrikeAI",
       "url": "https://github.com/AIPentest/CyberStrikeAI.git",
       "repo": "AIPentest/CyberStrikeAI",
       "commit": "dfe4540",
@@ -154,8 +154,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/CkSKILLS",
-      "path": "external/CkSKILLS",
+      "name": "external/skills/CkSKILLS",
+      "path": "external/skills/CkSKILLS",
       "url": "https://github.com/zhaji2333/CkSKILLS.git",
       "repo": "zhaji2333/CkSKILLS",
       "commit": "d9922e5",
@@ -165,8 +165,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/dsh-pentest",
-      "path": "external/dsh-pentest",
+      "name": "external/integrations/dsh-pentest",
+      "path": "external/integrations/dsh-pentest",
       "url": "https://github.com/howmp/dsh-pentest.git",
       "repo": "howmp/dsh-pentest",
       "commit": "f518e8f",
@@ -176,8 +176,8 @@
       "kind": "knowledge"
     },
     {
-      "name": "external/dsh-infinite-gen-4",
-      "path": "external/dsh-infinite-gen-4",
+      "name": "external/integrations/dsh-infinite-gen-4",
+      "path": "external/integrations/dsh-infinite-gen-4",
       "url": "https://github.com/Minglink/dsh-infinite-gen-4.git",
       "repo": "Minglink/dsh-infinite-gen-4",
       "commit": "1d21c05",
@@ -187,8 +187,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/dsh-redteam-model",
-      "path": "external/dsh-redteam-model",
+      "name": "external/knowledge/dsh-redteam-model",
+      "path": "external/knowledge/dsh-redteam-model",
       "url": "https://github.com/SeaOf0/dsh-redteam-model.git",
       "repo": "SeaOf0/dsh-redteam-model",
       "commit": "ce24bb2",
@@ -198,8 +198,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/Claude-Red",
-      "path": "external/Claude-Red",
+      "name": "external/skills/Claude-Red",
+      "path": "external/skills/Claude-Red",
       "url": "https://github.com/SnailSploit/Claude-Red.git",
       "repo": "SnailSploit/Claude-Red",
       "commit": "6196ba7",
@@ -209,8 +209,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/cnvd-skill",
-      "path": "external/cnvd-skill",
+      "name": "external/skills/cnvd-skill",
+      "path": "external/skills/cnvd-skill",
       "url": "https://github.com/sywinksvg/cnvd-skill.git",
       "repo": "sywinksvg/cnvd-skill",
       "commit": "5982c14",
@@ -220,8 +220,8 @@
       "kind": "skills"
     },
     {
-      "name": "external/Desinter_scan",
-      "path": "external/Desinter_scan",
+      "name": "external/integrations/Desinter_scan",
+      "path": "external/integrations/Desinter_scan",
       "url": "https://github.com/Dest1ny-Sec/Desinter_scan.git",
       "repo": "Dest1ny-Sec/Desinter_scan",
       "commit": "8eca2de",
@@ -231,8 +231,8 @@
       "kind": "knowledge"
     },
     {
-      "name": "external/Des-CTF-Knowledge",
-      "path": "external/Des-CTF-Knowledge",
+      "name": "external/knowledge/Des-CTF-Knowledge",
+      "path": "external/knowledge/Des-CTF-Knowledge",
       "url": "https://github.com/Dest1ny-Sec/Des-CTF-Knowledge.git",
       "repo": "Dest1ny-Sec/Des-CTF-Knowledge",
       "commit": "f10349b",

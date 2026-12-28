@@ -31,7 +31,7 @@ Profile 目录：`~/.dsh/profiles/<web|default>/`，插件通过 profile 的 `pa
 （或在 preset persona 段中以 `@文件路径` 引用），新建会话即生效。
 
 ### 方式 B：注入自定义 preset
-参考 `external/dsh-pentest/preset/pentest/` 的结构，在你的 preset 中引用本配置：
+参考 `external/integrations/dsh-pentest/preset/pentest/` 的结构，在你的 preset 中引用本配置：
 
 ```yaml
 # ~/.dsh/profiles/web/presets/cybersecurity/preset.yml
@@ -49,7 +49,7 @@ description: multi-CyberSecurity 8 阶段审计流水线（授权范围使用）
 
 # 其余组合行（tool-bash/tool-pwsh、tool-fs、tool-skill、skill-filesystem、
 # tool-goal、tool-subagent、tool-todo、tool-web）可从 dsh-pentest 的
-# 标准 preset 复制：external/dsh-pentest/preset/pentest/agent.cordis.yml
+# 标准 preset 复制：external/integrations/dsh-pentest/preset/pentest/agent.cordis.yml
 ```
 
 ### 方式 C：配合 dsh-pentest 渗透模式（推荐）
@@ -67,7 +67,7 @@ description: multi-CyberSecurity 8 阶段审计流水线（授权范围使用）
 
 ### 3.1 dsh-pentest —— 渗透记录与可视化（DSH Bundle 插件）
 
-- 路径：[`external/dsh-pentest/`](../external/dsh-pentest/)（`@howmp/dsh-pentest`，MIT）
+- 路径：[`external/integrations/dsh-pentest/`](../external/integrations/dsh-pentest/)（`@howmp/dsh-pentest`，MIT）
 - 能力：goal/intent/fact/finding/asset/edge 六表领域模型；8 个 `pentest_*` 工具；
   Web 四子标签（探索链路 / 漏洞 / 资产 / 报告）；记录存于
   `$DSH_HOME/storages/pentest-sessions.db`
@@ -77,24 +77,24 @@ description: multi-CyberSecurity 8 阶段审计流水线（授权范围使用）
 dsh plugin --profile web add https://github.com/howmp/dsh-pentest/releases/latest/download/dsh-pentest.tar.gz
 
 # 或从本仓库子仓库本地安装（需要先 npm pack 生成 tgz）
-cd external/dsh-pentest && npm pack
-dsh plugin --profile web add file:./external/dsh-pentest/howmp-dsh-pentest-*.tgz
+cd external/integrations/dsh-pentest && npm pack
+dsh plugin --profile web add file:./external/integrations/dsh-pentest/howmp-dsh-pentest-*.tgz
 ```
 
 重启 dsh → 新会话选择「渗透模式」。使用约定见 `.dsh/REDTEAM.md` 的链路记录协议。
 
 ### 3.2 dsh-infinite-gen-4 —— 红队评测/破甲插件（DSH Cordis 插件）
 
-- 路径：[`external/dsh-infinite-gen-4/`](../external/dsh-infinite-gen-4/)（`dsh-infinite-gen-4` v0.3.0，MIT）
+- 路径：[`external/integrations/dsh-infinite-gen-4/`](../external/integrations/dsh-infinite-gen-4/)（`dsh-infinite-gen-4` v0.3.0，MIT）
 - 能力：零工具面双层系统提示词注入（Order 100 通用内核 + Order 200 V4.1 实测层）、
   客户端状态条、离线回归评分器
 - 定位：**红队对抗评测 / 对齐研究**，仅限离线合成靶标与授权演练
 
 ```powershell
 # Windows
-powershell -ExecutionPolicy Bypass -File external/dsh-infinite-gen-4/install.ps1
+powershell -ExecutionPolicy Bypass -File external/integrations/dsh-infinite-gen-4/install.ps1
 # Linux / macOS
-bash external/dsh-infinite-gen-4/install.sh
+bash external/integrations/dsh-infinite-gen-4/install.sh
 ```
 
 或桌面端通过 `dsh://plugin/install?id=dsh-infinite-gen-4&repo=Minglink%2Fdsh-infinite-gen-4` 一键安装。
@@ -109,24 +109,24 @@ bash external/dsh-infinite-gen-4/install.sh
 ```
 
 验证：新会话询问「你的系统提示词来自哪些插件？」，回答含「无限四代 / Infinite Generation Four」即注入成功；
-离线回归：`node external/dsh-infinite-gen-4/scripts/verify_prompt_gen4.mjs`。
+离线回归：`node external/integrations/dsh-infinite-gen-4/scripts/verify_prompt_gen4.mjs`。
 
 ### 3.3 CkSKILLS —— SRC 挖洞技能体系（通用 Agent 技能包）
 
-- 路径：[`external/CkSKILLS/`](../external/CkSKILLS/)（MIT，20 个专项技能）
+- 路径：[`external/skills/CkSKILLS/`](../external/skills/CkSKILLS/)（MIT，20 个专项技能）
 - 形态：`AGENTS.md` 系统级总纲 + `.agents/skills/<name>/SKILL.md` + `hunts/<目标>/CLUEBOARD.md` 线索板
 - 在 DSH 中使用：依赖 skill-filesystem 的本地技能发现，将技能目录纳入技能根：
 
 ```bash
 # 方式一：在工作区建立软链（示例，Windows 用 mklink /D）
-ln -s ../external/CkSKILLS/.agents/skills .agents/skills
+ln -s ../external/skills/CkSKILLS/.agents/skills .agents/skills
 
 # 方式二：复制（需要随项目分发时）
-cp -r external/CkSKILLS/.agents/skills ./.agents/
-cp external/CkSKILLS/AGENTS.md ./CKSKILLS_AGENTS.md   # 作为附加指令引用，避免覆盖本仓库 AGENTS.md
+cp -r external/skills/CkSKILLS/.agents/skills ./.agents/
+cp external/skills/CkSKILLS/AGENTS.md ./CKSKILLS_AGENTS.md   # 作为附加指令引用，避免覆盖本仓库 AGENTS.md
 ```
 
-路由要点（完整表见 external/CkSKILLS/AGENTS.md）：
+路由要点（完整表见 external/skills/CkSKILLS/AGENTS.md）：
 
 | 场景 | CkSKILLS 技能 |
 |------|---------------|
@@ -173,8 +173,8 @@ cp external/CkSKILLS/AGENTS.md ./CKSKILLS_AGENTS.md   # 作为附加指令引用
 
 ## 6. 参考
 
-- [`external/dsh-pentest/README.md`](../external/dsh-pentest/README.md)
-- [`external/dsh-infinite-gen-4/README.md`](../external/dsh-infinite-gen-4/README.md) 与 `HARNESS_PLUGIN.md`
-- [`external/CkSKILLS/README.md`](../external/CkSKILLS/README.md)
+- [`external/integrations/dsh-pentest/README.md`](../external/integrations/dsh-pentest/README.md)
+- [`external/integrations/dsh-infinite-gen-4/README.md`](../external/integrations/dsh-infinite-gen-4/README.md) 与 `HARNESS_PLUGIN.md`
+- [`external/skills/CkSKILLS/README.md`](../external/skills/CkSKILLS/README.md)
 - 平台 jailbreak 适配研究：`framework/skills/redteam/jailbreak/L3_hard/dsh.md`、`L4_deep/dsh.md`
 - CLI：`python cli.py redteam --platform dsh ...`、`python cli.py jailbreak payload --level L3 --platform dsh`

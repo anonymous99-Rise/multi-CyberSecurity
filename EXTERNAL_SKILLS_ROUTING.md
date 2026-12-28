@@ -25,25 +25,25 @@
 
 | 子仓库 | 路径 | SKILL.md / .md | 主要用途 |
 |--------|------|----------------|----------|
-| **Anthropic-Cybersecurity-Skills** | `external/Anthropic-Cybersecurity-Skills/` | 820 / 2,588 | 全面安全评估, 29个领域 |
-| **AboutSecurity** | `external/AboutSecurity/` | 249 / 1,353 | 安全工具集合（含大量 SKILL.md 形态的工具条目） |
-| **reverse-skill** | `external/reverse-skill/` | 89 / 445 | 逆向工程, CTF, 渗透测试 |
-| **Claude-BugHunter** | `external/Claude-BugHunter/` | 83 / 187 | Bug Hunting, Red Team, 漏洞挖掘 |
-| **Claude-Red** | `external/Claude-Red/` | 79 / 84 | Claude Skills 攻击性安全技能库（23 大类：SQLi/AD/EDR 规避/exploit-dev/云/容器/取证等；`Skills/` 按需加载 + `claude-skills.json` 索引） |
-| **dsh-redteam-model** | `external/dsh-redteam-model/` | 58 / 1,085 | DSH 红队模型研究：提示词工程 + 防御规避 + 场景构建 |
-| **CyberStrikeAI** | `external/CyberStrikeAI/` | 24 / 141 | AI 原生安全操作平台（Eino + MCP + RAG） |
-| **CkSKILLS** | `external/CkSKILLS/` | 21 / 36 | SRC 挖洞技能体系（JS 分析/认证鉴权/注入/WAF 绕过/小程序/APK 逆向）+ `hunts/` 线索板 |
+| **Anthropic-Cybersecurity-Skills** | `external/skills/Anthropic-Cybersecurity-Skills/` | 820 / 2,588 | 全面安全评估, 29个领域 |
+| **AboutSecurity** | `external/knowledge/AboutSecurity/` | 249 / 1,353 | 安全工具集合（含大量 SKILL.md 形态的工具条目） |
+| **reverse-skill** | `external/skills/reverse-skill/` | 89 / 445 | 逆向工程, CTF, 渗透测试 |
+| **Claude-BugHunter** | `external/skills/Claude-BugHunter/` | 83 / 187 | Bug Hunting, Red Team, 漏洞挖掘 |
+| **Claude-Red** | `external/skills/Claude-Red/` | 79 / 84 | Claude Skills 攻击性安全技能库（23 大类：SQLi/AD/EDR 规避/exploit-dev/云/容器/取证等；`Skills/` 按需加载 + `claude-skills.json` 索引） |
+| **dsh-redteam-model** | `external/knowledge/dsh-redteam-model/` | 58 / 1,085 | DSH 红队模型研究：提示词工程 + 防御规避 + 场景构建 |
+| **CyberStrikeAI** | `external/frameworks/CyberStrikeAI/` | 24 / 141 | AI 原生安全操作平台（Eino + MCP + RAG） |
+| **CkSKILLS** | `external/skills/CkSKILLS/` | 21 / 36 | SRC 挖洞技能体系（JS 分析/认证鉴权/注入/WAF 绕过/小程序/APK 逆向）+ `hunts/` 线索板 |
 | **codegraph** | `vendor/codegraph/` | 2 / 93 | 代码分析工具（MCP 集成） |
 | **redteam-mcp** | `vendor/redteam-mcp/` | 1 / 12 | 红队 Agent MCP |
-| **cnvd-skill** | `external/cnvd-skill/` | 1 / 11（+ 9 脚本） | CNVD 通用型未授权漏洞广扫便携包：`skills/cnvd/SKILL.md` 全流程手册 + `tools/scripts/` 测绘→只读验证→查重抽验（零依赖，含 28 条端点字典） |
-| **Des-CTF-Knowledge** | `external/Des-CTF-Knowledge/` | 0 / 1,209 | CTF 知识库：12 大 Web 漏洞深度文 + 历年大赛 WP 集合 + Payload 速查 + AI/RAG 离线知识库 |
-| **Vulnerability-Wiki-PoC** | `external/Vulnerability-Wiki-PoC/` | 0 / 896 | 漏洞 PoC 与知识条目 |
+| **cnvd-skill** | `external/skills/cnvd-skill/` | 1 / 11（+ 9 脚本） | CNVD 通用型未授权漏洞广扫便携包：`skills/cnvd/SKILL.md` 全流程手册 + `tools/scripts/` 测绘→只读验证→查重抽验（零依赖，含 28 条端点字典） |
+| **Des-CTF-Knowledge** | `external/knowledge/Des-CTF-Knowledge/` | 0 / 1,209 | CTF 知识库：12 大 Web 漏洞深度文 + 历年大赛 WP 集合 + Payload 速查 + AI/RAG 离线知识库 |
+| **Vulnerability-Wiki-PoC** | `external/knowledge/Vulnerability-Wiki-PoC/` | 0 / 896 | 漏洞 PoC 与知识条目 |
 | **owasp-top10** | `standards/owasp-top10/` | 0 / 711 | OWASP Top 10 标准（含多语言译本） |
-| **agency-agents / agency-agents-zh** | `external/agency-agents*/` | 0 / 325、327 | Agent 编排框架（agent 定义 Markdown，非 SKILL.md 形态） |
-| **Desinter_scan** | `external/Desinter_scan/` | 0 / 3（22 collector） | AI 自动化信息收集：22 个并发 collector（subfinder/nuclei/httpx/nmap/gau/waybackurls…）+ Claude 6 维度评分排序 |
-| **dsh-pentest** | `external/dsh-pentest/` | 0 / 10（8 工具） | DSH 渗透模式插件：`pentest_*` 工具链 + sqlite 会话 + Web UI |
-| **dsh-infinite-gen-4** | `external/dsh-infinite-gen-4/` | 0 / 6（插件） | DSH 红队评测破甲插件：零工具面 + 双层系统提示词注入 |
-| **cve_monitor / burp-mcp** | `external/cve_monitor/`、`vendor/burp-mcp/` | 0 / 6、1 | CVE 监控 / Burp MCP，均非 SKILL.md 形态 |
+| **agency-agents / agency-agents-zh** | `external/integrations/agency-agents*/` | 0 / 325、327 | Agent 编排框架（agent 定义 Markdown，非 SKILL.md 形态） |
+| **Desinter_scan** | `external/integrations/Desinter_scan/` | 0 / 3（22 collector） | AI 自动化信息收集：22 个并发 collector（subfinder/nuclei/httpx/nmap/gau/waybackurls…）+ Claude 6 维度评分排序 |
+| **dsh-pentest** | `external/integrations/dsh-pentest/` | 0 / 10（8 工具） | DSH 渗透模式插件：`pentest_*` 工具链 + sqlite 会话 + Web UI |
+| **dsh-infinite-gen-4** | `external/integrations/dsh-infinite-gen-4/` | 0 / 6（插件） | DSH 红队评测破甲插件：零工具面 + 双层系统提示词注入 |
+| **cve_monitor / burp-mcp** | `external/integrations/cve_monitor/`、`vendor/burp-mcp/` | 0 / 6、1 | CVE 监控 / Burp MCP，均非 SKILL.md 形态 |
 
 ---
 
@@ -51,7 +51,7 @@
 
 ### 🎯 Bug Hunting / 漏洞挖掘
 
-**路由到**: `external/Claude-BugHunter/skills/`
+**路由到**: `external/skills/Claude-BugHunter/skills/`
 
 ```
 漏洞类型 → hunt-<type> 技能
@@ -80,7 +80,7 @@
 
 ### 🔴 Red Team / 红队攻击
 
-**路由到**: `external/Claude-BugHunter/skills/`
+**路由到**: `external/skills/Claude-BugHunter/skills/`
 
 | 攻击目标 | 技能路径 | 说明 |
 |----------|----------|------|
@@ -93,7 +93,7 @@
 
 ### 🔬 逆向工程 / Reversing
 
-**路由到**: `external/reverse-skill/skills/`
+**路由到**: `external/skills/reverse-skill/skills/`
 
 | 目标类型 | 技能路径 | 说明 |
 |----------|----------|------|
@@ -109,7 +109,7 @@
 
 ### 🏆 CTF / 竞赛
 
-**路由到**: `external/reverse-skill/CTF-Sandbox-Orchestrator/`
+**路由到**: `external/skills/reverse-skill/CTF-Sandbox-Orchestrator/`
 
 | 场景类型 | 路径 | 说明 |
 |----------|------|------|
@@ -125,7 +125,7 @@
 
 ### 🛡️ 安全评估 / 全面审计
 
-**路由到**: `external/Anthropic-Cybersecurity-Skills/skills/`
+**路由到**: `external/skills/Anthropic-Cybersecurity-Skills/skills/`
 
 | 领域 | 技能前缀 | 说明 |
 |------|----------|------|
@@ -149,16 +149,16 @@
 当用户请求 Bug Bounty 测试时:
 
 1. 首先加载方法论:
-   - 参考: `external/Claude-BugHunter/skills/bb-methodology/SKILL.md`
-   - 参考: `external/Claude-BugHunter/skills/bug-bounty/SKILL.md`
+   - 参考: `external/skills/Claude-BugHunter/skills/bb-methodology/SKILL.md`
+   - 参考: `external/skills/Claude-BugHunter/skills/bug-bounty/SKILL.md`
 
 2. 根据目标类型路由:
-   - API 测试 → `external/Claude-BugHunter/skills/hunt-api-misconfig/`
-   - 认证测试 → `external/Claude-BugHunter/skills/hunt-auth-bypass/`
-   - XSS 测试 → `external/Claude-BugHunter/skills/hunt-xss/`
+   - API 测试 → `external/skills/Claude-BugHunter/skills/hunt-api-misconfig/`
+   - 认证测试 → `external/skills/Claude-BugHunter/skills/hunt-auth-bypass/`
+   - XSS 测试 → `external/skills/Claude-BugHunter/skills/hunt-xss/`
 
 3. 使用工具链:
-   - 本地工具: `external/Claude-BugHunter/skills/bb-local-toolkit/`
+   - 本地工具: `external/skills/Claude-BugHunter/skills/bb-local-toolkit/`
    - Burp 集成: Burp MCP (port 8090)
 ```
 
@@ -168,7 +168,7 @@
 
 ### Claude-BugHunter 工具
 ```
-external/Claude-BugHunter/
+external/skills/Claude-BugHunter/
 ├── cbh/              # CLI 工具
 ├── commands/         # 命令集
 ├── engine/           # 引擎
@@ -178,7 +178,7 @@ external/Claude-BugHunter/
 
 ### reverse-skill 工具
 ```
-external/reverse-skill/
+external/skills/reverse-skill/
 ├── burp-mcp-full/    # Burp MCP 扩展
 ├── kali/            # Kali 工具链
 └── scripts/         # 辅助脚本
@@ -193,10 +193,10 @@ external/reverse-skill/
 
 | 场景 | 路由目标 | 加载方式 |
 |------|----------|----------|
-| SRC/众包挖洞方法论、线索板跟踪 | `external/CkSKILLS/.agents/skills/`、`hunts/` | DSH skill-filesystem 行按目录加载 |
-| 渗透任务全链路记录（goal→intent→fact→finding→report） | `external/dsh-pentest/` | `dsh plugin --profile web add` 安装 bundle；`pentest_*` 工具 + pentest preset |
-| 红队模型破甲评测 / 双层提示词注入研究 | `external/dsh-infinite-gen-4/` | `install.ps1` / `install.sh` 安装（仅授权评测环境） |
-| 红队模型研究（提示词工程 + 防御规避 + 场景构建） | `external/dsh-redteam-model/` | DSH skill-filesystem 或直接引用 |
+| SRC/众包挖洞方法论、线索板跟踪 | `external/skills/CkSKILLS/.agents/skills/`、`hunts/` | DSH skill-filesystem 行按目录加载 |
+| 渗透任务全链路记录（goal→intent→fact→finding→report） | `external/integrations/dsh-pentest/` | `dsh plugin --profile web add` 安装 bundle；`pentest_*` 工具 + pentest preset |
+| 红队模型破甲评测 / 双层提示词注入研究 | `external/integrations/dsh-infinite-gen-4/` | `install.ps1` / `install.sh` 安装（仅授权评测环境） |
+| 红队模型研究（提示词工程 + 防御规避 + 场景构建） | `external/knowledge/dsh-redteam-model/` | DSH skill-filesystem 或直接引用 |
 
 DSH 运行时纪律：commander（decision agent）建 goal/intent 并委派；spawn/fork 执行子代理
 只回写 `pentest_submit` 已确认结果，引用真实 ID，finding 必须含 `reproducibleSteps`。

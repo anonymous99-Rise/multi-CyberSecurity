@@ -200,7 +200,7 @@ description: 授权 CTF 环境下的布尔盲注验证规程（请求节流、�
 ```
 ~/.dsh/profiles/web/presets/cybersecurity/
 ├── preset.yml            # name/description
-└── agent.cordis.yml       # 从 external/dsh-pentest/preset/pentest/agent.cordis.yml 复制
+└── agent.cordis.yml       # 从 external/integrations/dsh-pentest/preset/pentest/agent.cordis.yml 复制
                           # 保留 tool-bash/tool-pwsh, tool-fs(-search), tool-jobs,
                           # skill-filesystem + tool-skill, tool-goal,
                           # delegation(spawn/fork, maxDepth:1, deny 过滤),
@@ -214,9 +214,9 @@ description: 授权 CTF 环境下的布尔盲注验证规程（请求节流、�
 # 1) 环境标记（引擎授权检查）
 # .ctf/CTF_MODE.md 已存在于本仓库
 # 2) 安装记录/可视化插件
-dsh plugin --profile web add file:./external/dsh-pentest/howmp-dsh-pentest-*.tgz
+dsh plugin --profile web add file:./external/integrations/dsh-pentest/howmp-dsh-pentest-*.tgz
 # 3) 软链技能文件系统
-ln -s ../../external/CkSKILLS/.agents/skills .agents/skills   # 或 Windows mklink /D
+ln -s ../../external/skills/CkSKILLS/.agents/skills .agents/skills   # 或 Windows mklink /D
 ```
 
 ---

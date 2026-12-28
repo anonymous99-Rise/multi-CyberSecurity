@@ -95,7 +95,7 @@
   "knowledge": {
     "vulnerability-wiki-poc": {
       "type": "git-submodule",
-      "path": "external/Vulnerability-Wiki-PoC",
+      "path": "external/knowledge/Vulnerability-Wiki-PoC",
       "description": "1Day PoC 归档 (2024-2026)",
       "enabled": true,
       "structure": {
@@ -107,33 +107,33 @@
 
     "cve-monitor": {
       "type": "git-submodule",
-      "path": "external/cve_monitor",
+      "path": "external/integrations/cve_monitor",
       "description": "CVE RSS/Tracker 监控",
       "enabled": true,
       "files": {
-        "cve_script": "external/cve_monitor/CVE_monitor.py",
-        "rss": "external/cve_monitor/RSS/",
-        "archive": "external/cve_monitor/archive/"
+        "cve_script": "external/integrations/cve_monitor/CVE_monitor.py",
+        "rss": "external/integrations/cve_monitor/RSS/",
+        "archive": "external/integrations/cve_monitor/archive/"
       }
     },
 
     "claude-bughunter": {
       "type": "git-submodule",
-      "path": "external/Claude-BugHunter",
+      "path": "external/skills/Claude-BugHunter",
       "description": "Bug Hunting 技能包 (71 skills)",
       "enabled": true
     },
 
     "anthropic-security-skills": {
       "type": "git-submodule",
-      "path": "external/Anthropic-Cybersecurity-Skills",
+      "path": "external/skills/Anthropic-Cybersecurity-Skills",
       "description": "AI 安全技能库 (817 skills)",
       "enabled": true
     },
 
     "reverse-skill": {
       "type": "git-submodule",
-      "path": "external/reverse-skill",
+      "path": "external/skills/reverse-skill",
       "description": "逆向/CTF 技能包 (40场景)",
       "enabled": true
     }

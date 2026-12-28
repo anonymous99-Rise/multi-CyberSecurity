@@ -24,23 +24,30 @@
 ## 目录结构规范
 
 ```
-external/                    # 外部引用的独立项目（2026-12 起新增子仓库按分类存放，存量迁移见「分类规划」）
-├── frameworks/              # AI 安全框架运行时及官方配套（新分类）
+external/                    # 外部引用的独立项目（按分类存放）
+├── frameworks/              # AI 安全框架运行时及官方配套
 │   ├── ARTEX-Ultra/         # 自主渗透测试框架（Go+Next.js，策略门控+全程审计，AGPL-3.0，markmini1234/ARTEX-Ultra 的 fork）
-│   └── artex-arsenal-kit/   # ARTEX 官方升级套件（skills/custom-tools/MCP presets/hardening，JoasASantos）
-├── reverse-skill/           # 逆向/渗透技能路由包
-├── agency-agents-zh/        # Agent 编排框架
-├── agency-agents/           # Agent 编排框架（英文版）
-├── AboutSecurity/           # 安全工具集合
-├── CyberStrikeAI/           # AI原生安全操作平台 (Eino+MCP+RAG)（存量，拟迁 frameworks/）
-├── CkSKILLS/                # SRC 挖洞技能体系 (.agents/skills + hunts)
-├── dsh-pentest/             # DeepSeek Harness 渗透模式插件 (pentest_*)
-├── dsh-infinite-gen-4/      # DSH 红队评测破甲插件
-├── dsh-redteam-model/       # DSH 红队模型研究（SeaOf0/dsh-redteam-model）
-├── Claude-Red/              # Claude Skills 攻击性安全技能库（SnailSploit/Claude-Red）
-├── cnvd-skill/              # CNVD 通用型未授权漏洞广扫便携包（sywinksvg/cnvd-skill）
-├── Desinter_scan/           # AI 自动化信息收集流水线（Dest1ny-Sec/Desinter_scan）
-└── Des-CTF-Knowledge/       # CTF 知识库：Web 漏洞深度文 + 历年大赛 WP（Dest1ny-Sec/Des-CTF-Knowledge）
+│   ├── artex-arsenal-kit/   # ARTEX 官方升级套件（skills/custom-tools/MCP presets/hardening，JoasASantos）
+│   └── CyberStrikeAI/       # AI原生安全操作平台 (Eino+MCP+RAG)
+├── skills/                  # 技能/方法论集合
+│   ├── Anthropic-Cybersecurity-Skills/   # 全面安全评估技能（817+ / 29 领域）
+│   ├── CkSKILLS/            # SRC 挖洞技能体系 (.agents/skills + hunts)
+│   ├── Claude-BugHunter/    # Bug Hunting / Red Team 技能包（71+）
+│   ├── Claude-Red/          # Claude Skills 攻击性安全技能库（SnailSploit/Claude-Red）
+│   ├── cnvd-skill/          # CNVD 通用型未授权漏洞广扫便携包（sywinksvg/cnvd-skill）
+│   └── reverse-skill/       # 逆向/渗透技能路由包
+├── knowledge/               # 知识库/资料集
+│   ├── AboutSecurity/       # 安全工具集合
+│   ├── Des-CTF-Knowledge/   # CTF 知识库：Web 漏洞深度文 + 历年大赛 WP（Dest1ny-Sec/Des-CTF-Knowledge）
+│   ├── dsh-redteam-model/   # DSH 红队模型研究（SeaOf0/dsh-redteam-model）
+│   └── Vulnerability-Wiki-PoC/  # 漏洞 PoC 库
+└── integrations/            # 平台/工具链集成
+    ├── agency-agents/       # Agent 编排框架（英文版）
+    ├── agency-agents-zh/    # Agent 编排框架（中文）
+    ├── cve_monitor/         # CVE 监控与推送
+    ├── Desinter_scan/       # AI 自动化信息收集流水线（Dest1ny-Sec/Desinter_scan）
+    ├── dsh-infinite-gen-4/  # DSH 红队评测破甲插件
+    └── dsh-pentest/         # DeepSeek Harness 渗透模式插件 (pentest_*)
 
 vendor/                      # 内部使用的工具/库 (可修改)
 ├── codegraph/               # 代码分析工具
@@ -59,18 +66,18 @@ scripts/                     # 仓库维护脚本 (我们维护)
 └── update-submodules.yml      # 手动触发子仓库更新（复用同步滚动分支）
 ```
 
-### 分类规划（2026-12 起，新子仓库按此存放）
+### 分类归档（2026-12-28 随 v4.8.1 执行完毕）
 
-| 分类目录 | 定位 | 存量迁移计划（发版后单独 PR 执行） |
-|----------|------|----------------------------------|
-| `external/frameworks/` | AI 安全框架运行时及官方配套 | CyberStrikeAI |
-| `external/skills/` | 技能/方法论集合（拟） | CkSKILLS、Claude-BugHunter、Anthropic-Cybersecurity-Skills、reverse-skill、Claude-Red、cnvd-skill |
-| `external/knowledge/` | 知识库/资料集（拟） | AboutSecurity、Vulnerability-Wiki-PoC、Des-CTF-Knowledge、dsh-redteam-model |
-| `external/integrations/` | 平台/工具链集成（拟） | agency-agents(-zh)、dsh-pentest、dsh-infinite-gen-4、Desinter_scan |
-| `vendor/` | 本仓库深度使用的平台件（保持不动） | — |
-| `standards/` | 标准知识库（保持不动） | — |
+| 分类目录 | 定位 | 已迁入存量 |
+|----------|------|-----------|
+| `external/frameworks/` | AI 安全框架运行时及官方配套 | CyberStrikeAI（+新增 ARTEX-Ultra、artex-arsenal-kit） |
+| `external/skills/` | 技能/方法论集合 | CkSKILLS、Claude-BugHunter、Anthropic-Cybersecurity-Skills、reverse-skill、Claude-Red、cnvd-skill |
+| `external/knowledge/` | 知识库/资料集 | AboutSecurity、Vulnerability-Wiki-PoC、Des-CTF-Knowledge、dsh-redteam-model |
+| `external/integrations/` | 平台/工具链集成 | agency-agents(-zh)、cve_monitor、Desinter_scan、dsh-pentest、dsh-infinite-gen-4 |
+| `vendor/` | 本仓库深度使用的平台件 | codegraph、burp-mcp、redteam-mcp（保持不动） |
+| `standards/` | 标准知识库 | owasp-top10（保持不动；节名由 knowledge/owasp-top10 修正对齐） |
 
-> 迁移用 `git mv` + `.gitmodules` path 更新 + 全仓引用扫描（docs/agents/web 数据），单独 PR；上表为拟定归档，迁移时逐个确认。
+> 迁移方式：`.gitmodules` 节重写 + 索引 gitlink 平移（SHA 不变，逐一核验）+ 全仓 255 处引用替换（docs/agents/web 数据/工具脚本）；CHANGELOG 历史条目保留旧路径作历史记录。
 
 ---
 
@@ -119,7 +126,7 @@ scripts/                     # 仓库维护脚本 (我们维护)
 ```
 
 ### 集成阶段
-1. 创建 PR 添加 `.gitmodules` 条目：`git submodule add <url> external/<name>`
+1. 创建 PR 添加 `.gitmodules` 条目：`git submodule add <url> external/<分类>/<name>`（分类见上方「分类归档」表）
 2. 放置到合适的目录 (`external/` 或 `vendor/`)
 3. 更新文档清单：`EXTERNAL_SKILLS_ROUTING.md`（子仓库速查表）、`SUBMODULE_STRATEGY.md`（目录树 + 已集成表）、`submodule-paths.txt`、`submodule-status.txt`
 4. 不需要登记检测列表 —— `submodule-health-check.yml` 直接解析 `.gitmodules`，每天自动覆盖全部子仓库
@@ -137,7 +144,7 @@ scripts/                     # 仓库维护脚本 (我们维护)
 
 ### 模式 2: 技能路由 (Skill Routing)
 ```
-用户任务 → skills/routing.md → external/reverse-skill/skills/routing.md
+用户任务 → skills/routing.md → external/skills/reverse-skill/skills/routing.md
 ```
 适用于：提供方法论和决策树的技能包
 

@@ -17,15 +17,15 @@ For comprehensive reconnaissance, leverage external skill modules:
 
 **OSINT & Recon** - Reference `EXTERNAL_SKILLS_ROUTING.md`:
 ```
-- Passive recon → external/Anthropic-Cybersecurity-Skills/skills/analyzing-*
-- Subdomain enumeration → external/reverse-skill/skills/pentest-tools/
-- Network scanning → external/AboutSecurity/ (tool references)
+- Passive recon → external/skills/Anthropic-Cybersecurity-Skills/skills/analyzing-*
+- Subdomain enumeration → external/skills/reverse-skill/skills/pentest-tools/
+- Network scanning → external/knowledge/AboutSecurity/ (tool references)
 ```
 
 **Web Recon**:
 ```
-- API discovery → external/Claude-BugHunter/skills/hunt-api-misconfig/
-- Technology fingerprinting → external/Anthropic-Cybersecurity-Skills/
+- API discovery → external/skills/Claude-BugHunter/skills/hunt-api-misconfig/
+- Technology fingerprinting → external/skills/Anthropic-Cybersecurity-Skills/
 ```
 
 **Full reference**: See `EXTERNAL_SKILLS_ROUTING.md`

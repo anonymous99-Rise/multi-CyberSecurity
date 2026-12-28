@@ -121,6 +121,8 @@ jobs:
                   rf"\1 v{new_ver}",
                   content
               )
+              # 同步 README 版本徽章（version-vX.Y.Z SVG），与标题行一起自动更新
+              new_content = re.sub(r"version-v\d+\.\d+\.\d+", f"version-v{new_ver}", new_content)
               if new_content != content:
                   readme_path.write_text(new_content, encoding="utf-8")
                   print("Updated README.md")

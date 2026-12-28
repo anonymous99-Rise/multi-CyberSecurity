@@ -1,10 +1,21 @@
-# 子仓库健康检查工作流
-# 检查所有子仓库是否可访问，检测 404/403 等异常
+# 子仓库健康检查 + 404 自动修复工作流
+# 每天检查所有子仓库是否可访问（404/403 等）；发现 404 时在同一运行内自动处置
 #
-# 说明（2026-09 修复）：原实现用 bash `read -r key value` 按 `=` 切分 .gitmodules，
-# 但 .gitmodules 的 path/url 行带 tab 缩进（key 变成 "\tpath "），且 Windows checkout 下带 CRLF，
-# 因此 19 个子仓库一个都没进入检查分支 —— 每天都会误报"全部正常"。
-# 现改为 python3 解析（与 validate.yml 保持同一技术栈），并顺带修掉报告生成与 issue 逻辑的问题。
+# 说明（2026-09 修复）：原实现用 bash 按 `=` 切分 .gitmodules 因 tab 缩进 + CRLF 全部漏检，
+# 改为 python3 解析 + 带 token 的 GitHub API 检查。
+#
+# 404 自动修复设计（2026-12）：
+# - 双重验死：GitHub API（带 token）与 git ls-remote 都确认失败才处置，防瞬时误报
+# - 候选搜索：Search API 找同名仓库（fork:true 使 fork 纳入搜索），门槛依次为
+#   ①同名精确匹配且非原 owner ②非 archived ③近 180 天有 push（拒绝死仓库）
+#   ④当前 gitlink SHA 必须存在于候选（内容寻址同源证明，防 typosquat）
+#   按 push 时间降序取首个通过者
+# - 有合格候选 → 替换 .gitmodules URL；全部不合格 → 移除该子仓库
+# - 处置走滚动分支 chore/submodule-fix → PR → CI 后自动合并（与其他写工作流共用
+#   concurrency 组 submodule-writes 全局串行）
+# - 处置结果回写健康检查 Issue；合并后触发 repository_dispatch 立即复检，
+#   复检全绿则自动关闭 Issue
+# - 仅 404 触发处置；403/其他异常只记录（可能是瞬时限制，不据此销毁）
 
 name: Submodule Health Check
 
@@ -14,19 +25,36 @@ on:
     - cron: '0 6 * * *'
   workflow_dispatch:
   repository_dispatch:
+    # 白名单：仅接受修复合并后的复检事件，避免其它 dispatch（如 update-submodules）
+    # 顺带触发本工作流
+    types: [submodule-health-recheck]
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  pull-requests: write
+
+# 与 submodule-sync / submodule-report / update-submodules 共用全局串行组
+concurrency:
+  group: submodule-writes
+  cancel-in-progress: false
+
+env:
+  FIX_BRANCH: chore/submodule-fix
+  REPO: anonymous99-Rise/multi-CyberSecurity
 
 jobs:
   health-check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
     outputs:
       report: ${{ steps.check.outputs.report }}
       has_issues: ${{ steps.check.outputs.has_issues }}
       count: ${{ steps.check.outputs.count }}
+      anomalies_404: ${{ steps.check.outputs.anomalies_404 }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -63,6 +91,7 @@ jobs:
               headers['Authorization'] = f'Bearer {token}'
 
           lines = []
+          dead404 = []
           has_issues = 'false'
           for name, path, url in entries:
               m = re.search(r'github\.com[:/]([^/\s]+/[^/\s]+?)(?:\.git)?/?$', url)
@@ -84,6 +113,7 @@ jobs:
                   lines.append(f"✅ `{path}` - 正常（{repo}）")
               elif code == 404:
                   lines.append(f"❌ `{path}` - 404 仓库不存在或已删除（{repo}）")
+                  dead404.append(f"{path}|{repo}|{url}")
                   has_issues = 'true'
               elif code == 403:
                   lines.append(f"⚠️ `{path}` - 403 访问受限（{repo}）")
@@ -119,11 +149,14 @@ jobs:
               with open(out, 'a', encoding='utf-8') as f:
                   f.write(f"count={len(entries)}\n")
                   f.write(f"has_issues={has_issues}\n")
+                  f.write("anomalies_404<<ANOM404_EOF\n")
+                  f.write("\n".join(dead404) + ("\n" if dead404 else ""))
+                  f.write("ANOM404_EOF\n")
                   f.write("report<<REPORT_EOF\n")
                   f.write(report + "\n")
                   f.write("REPORT_EOF\n")
 
-          print(f"检查完成: {len(entries)} 个子仓库, has_issues={has_issues}")
+          print(f"检查完成: {len(entries)} 个子仓库, has_issues={has_issues}, 404={len(dead404)}")
           if len(entries) == 0:
               raise SystemExit("ERROR: .gitmodules 解析结果为空，拒绝输出『全部正常』的结论")
           PYEOF
@@ -169,7 +202,381 @@ jobs:
               core.info(`已创建 Issue #${created.data.number}`);
             }
 
+      - name: 全部正常时关闭既有 Issue
+        if: steps.check.outputs.has_issues != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            for (const label of ['submodule-health', 'submodule-remediation']) {
+              const existing = await github.rest.issues.listForRepo({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: 'open',
+                labels: label,
+              });
+              for (const issue of existing.data) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  body: '✅ 全部子仓库恢复正常，本 Issue 自动关闭。后续若再出现异常会自动新建。',
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  state: 'closed',
+                  state_reason: 'completed',
+                });
+                core.info(`已关闭 Issue #${issue.number}（${label}）`);
+              }
+            }
+
       - name: 通知 (成功时)
         if: steps.check.outputs.has_issues != 'true'
         run: |
           echo "✅ 全部 ${{ steps.check.outputs.count }} 个子仓库健康检查通过"
+
+  # 404 自动修复：仅当存在 404 异常时运行
+  remediate:
+    needs: health-check
+    if: needs.health-check.outputs.anomalies_404 != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+
+      - name: 验死 + 搜索替换候选
+        id: analyze
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANOMALIES: ${{ needs.health-check.outputs.anomalies_404 }}
+        run: |
+          python3 << 'PYEOF'
+          import json, os, re, subprocess, urllib.request, urllib.error, urllib.parse
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          token = os.environ.get('GH_TOKEN', '').strip()
+          HEADERS = {
+              'User-Agent': 'submodule-health-remediate',
+              'Accept': 'application/vnd.github+json',
+          }
+          if token:
+              HEADERS['Authorization'] = f'Bearer {token}'
+
+          def api(url):
+              req = urllib.request.Request(url, headers=HEADERS)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.loads(r.read().decode('utf-8'))
+              except urllib.error.HTTPError as e:
+                  return e.code, None
+              except Exception:
+                  return 0, None
+
+          FRESH_DAYS = 180
+          now = datetime.now(timezone.utc)
+          decisions = []
+          notes = ["## 🔧 404 子仓库处置分析", ""]
+
+          for line in os.environ.get('ANOMALIES', '').strip().splitlines():
+              if '|' not in line:
+                  continue
+              path, repo, url = line.split('|', 2)
+              owner, _, name = repo.partition('/')
+
+              # ---- 双重验死 ----
+              code, _ = api(f"https://api.github.com/repos/{repo}")
+              if code != 404:
+                  notes.append(f"- ⏭️ `{path}`（{repo}）API 复检返回 {code} ≠ 404，视为瞬时异常，本轮跳过")
+                  continue
+              if not url.startswith('https://github.com/'):
+                  # URL scheme 白名单：git 的 ext:: 等传输协议可执行任意命令，
+                  # .gitmodules 里的字符串未经白名单不得直接交给 ls-remote/submodule
+                  notes.append(f"- ⛔ `{path}` URL 非 https://github.com/ 前缀，跳过 ls-remote（按 API 404 直接进入处置）")
+              else:
+                  try:
+                      lr = subprocess.run(['git', 'ls-remote', url, 'HEAD'],
+                                          capture_output=True, text=True, timeout=60)
+                  except (subprocess.TimeoutExpired, Exception):
+                      # 网络瞬时异常时无法确认「存活」，按 fail-closed 跳过本轮（不误移除）
+                      notes.append(f"- ⏭️ `{path}`（{repo}）ls-remote 异常/超时（网络瞬时问题），本轮跳过处置")
+                      continue
+                  if lr.returncode == 0:
+                      notes.append(f"- ⏭️ `{path}`（{repo}）git ls-remote 成功，视为误报，本轮跳过")
+                      continue
+              notes.append(f"- ❌ `{path}`（{repo}）双重验死通过（API 404 + ls-remote 失败/跳过）")
+
+              # ---- 当前 gitlink SHA ----
+              sha = subprocess.run(['git', 'rev-parse', f'HEAD:{path}'],
+                                   capture_output=True, text=True).stdout.strip()[:40]
+              notes.append(f"  - 当前 gitlink: `{sha[:7] or 'N/A'}`")
+
+              # ---- 搜索同名候选（fork:true 使 fork 纳入搜索结果）----
+              q = urllib.parse.quote(f"{name} in:name fork:true")
+              code, data = api(f"https://api.github.com/search/repositories?q={q}&per_page=30")
+              notes.append(f"  - Search API: HTTP {code}, 结果 {len((data or {}).get('items', []))} 条")
+              winner = None
+              inconclusive = False
+              if code != 200 or not data:
+                  # 搜索接口失败（403 限额/网络抖动）≠「候选不存在」——
+                  # 按不确定处理，本轮跳过处置，绝不据此移除
+                  inconclusive = True
+                  notes.append(f"  - ⏭️ Search API 未成功（{code}），无法判定候选，本轮跳过处置（fail-closed）")
+              else:
+                  cand = [
+                      r for r in data.get('items', [])
+                      if r['name'].lower() == name.lower()
+                      and r['owner']['login'].lower() != owner.lower()
+                      and not r.get('archived', False)
+                  ]
+                  def pushed(r):
+                      try:
+                          return datetime.fromisoformat(r['pushed_at'].replace('Z', '+00:00'))
+                      except Exception:
+                          return datetime.min.replace(tzinfo=timezone.utc)
+                  # 排序：GitHub fork 认证（fork:true，网络关系背书）优先，同认证内按 push 时间降序；
+                  # 防「把原仓库内容重新 push 到新仓库冒充」的 fork:false 攻击者（SHA 可通过但无网络背书）
+                  cand.sort(key=lambda r: (bool(r.get('fork', False)), pushed(r)), reverse=True)
+                  notes.append(f"  - 同名 + 非原 owner + 非 archived 候选 {len(cand)} 个（fork 认证优先，再按 push 时间）：")
+                  for r in cand[:10]:
+                      full = r['full_name']
+                      age = (now - pushed(r)).days
+                      if age > FRESH_DAYS:
+                          notes.append(f"    - ~~{full}~~：{age} 天无 push（>{FRESH_DAYS} 天，死仓库淘汰）")
+                          continue
+                      sc, _ = api(f"https://api.github.com/repos/{full}/commits/{sha}") if sha else (404, None)
+                      if sc == 200:
+                          winner = r
+                          notes.append(f"    - ✅ **{full}**：{age} 天内有 push，gitlink `{sha[:7]}` 存在 —— 选用")
+                          break
+                      if sc != 404:
+                          # commits 校验非确定（403 限额/网络异常）：无法证明「不存在」，
+                          # 与搜索失败同理按不确定处理
+                          inconclusive = True
+                          notes.append(f"    - ⏭️ {full}：commits 校验返回 {sc}（非确定结果），本轮跳过处置（fail-closed）")
+                          break
+                      notes.append(f"    - ~~{full}~~：gitlink `{sha[:7]}` 不存在（非同源，疑似 typosquat，淘汰）")
+
+              if winner:
+                  new_url = f"https://github.com/{winner['full_name']}.git"
+                  decisions.append({"action": "replace", "path": path, "url": new_url, "repo": repo})
+                  notes.append(f"  - 🎯 决策：**替换** `{path}` → {new_url}")
+              elif inconclusive:
+                  decisions.append({"action": "skip", "path": path, "url": url, "repo": repo})
+                  notes.append(f"  - 🎯 决策：**跳过** `{path}`（证据不足，留待下轮复核；不据失败判定移除）")
+              else:
+                  decisions.append({"action": "remove", "path": path, "url": url, "repo": repo})
+                  notes.append(f"  - 🎯 决策：**移除** `{path}`（搜索成功且全部候选确定性淘汰）")
+
+          Path('remediate-decisions.json').write_text(json.dumps(decisions, ensure_ascii=False), encoding='utf-8')
+          Path('remediate-notes.md').write_text("\n".join(notes) + "\n", encoding='utf-8')
+
+          out = os.environ.get('GITHUB_OUTPUT', '')
+          if out:
+              has_replace = any(d['action'] == 'replace' for d in decisions)
+              with open(out, 'a', encoding='utf-8') as f:
+                  f.write(f"has_decisions={'true' if decisions else 'false'}\n")
+                  f.write(f"has_replace={'true' if has_replace else 'false'}\n")
+          print(f"处置决策 {len(decisions)} 条")
+          PYEOF
+
+      - name: 生成分析摘要
+        if: hashFiles('remediate-notes.md') != ''
+        run: cat remediate-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 应用处置并走 PR（替换类不自动合并，见安全设计）
+        id: apply
+        if: steps.analyze.outputs.has_decisions == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HAS_REPLACE: ${{ steps.analyze.outputs.has_replace }}
+        run: |
+          for attempt in 1 2; do
+            echo "::group::第 $attempt 次生成（基于最新 main）"
+            git fetch origin main
+            git checkout -B "$FIX_BRANCH" origin/main
+
+            python3 << 'PYEOF'
+            import json, subprocess
+
+            decisions = json.loads(open('remediate-decisions.json', encoding='utf-8').read())
+            for d in decisions:
+                path, action = d['path'], d['action']
+                if action == 'skip':
+                    print(f"{path}: 本轮证据不足，跳过（不处置）")
+                    continue
+                # 解析 .gitmodules 中 path 对应的节名（如 external/CyberStrikeAI）
+                listing = subprocess.run(
+                    ['git', 'config', '-f', '.gitmodules', '--get-regexp', r'^submodule\..*\.path$'],
+                    capture_output=True, text=True).stdout
+                sec = None
+                for ln in listing.splitlines():
+                    parts = ln.split(' ', 1)
+                    if len(parts) == 2 and parts[1].strip() == path:
+                        sec = parts[0].strip()[:-len('.path')]
+                        break
+                if not sec:
+                    print(f"⚠️ 未找到 {path} 对应的 submodule 节名，跳过")
+                    continue
+                if action == 'replace':
+                    subprocess.run(['git', 'config', '-f', '.gitmodules', f'{sec}.url', d['url']], check=True)
+                    subprocess.run(['git', 'submodule', 'sync', '--', path], check=False)
+                    # 先尝试保持原 pin；pin 在候选中不存在时才 bump 到候选最新
+                    r1 = subprocess.run(['git', 'submodule', 'update', '--init', '--', path],
+                                        capture_output=True, text=True)
+                    if r1.returncode != 0:
+                        r2 = subprocess.run(['git', 'submodule', 'update', '--remote', '--init', '--', path],
+                                            capture_output=True, text=True)
+                        print(f"{path}: pin 不可用，已 bump 到候选最新（rc={r2.returncode}）")
+                    else:
+                        print(f"{path}: URL 已替换，保持原 pin 不变")
+                elif action == 'remove':
+                    # 防御：decisions 基于旧 main 计算，若该 path 已被其他改动移出索引则跳过
+                    chk = subprocess.run(['git', 'ls-files', '--error-unmatch', '--', path],
+                                         capture_output=True, text=True)
+                    if chk.returncode != 0:
+                        print(f"{path}: 已不在索引中（可能已被其他改动移除），跳过移除")
+                        continue
+                    subprocess.run(['git', 'submodule', 'deinit', '-f', '--', path],
+                                   capture_output=True, text=True)
+                    subprocess.run(['git', 'rm', '-f', '--', path], check=True)
+                    # git rm 不一定清理 .gitmodules 节，显式移除
+                    subprocess.run(['git', 'config', '-f', '.gitmodules', '--remove-section', sec],
+                                   check=False)
+                    print(f"{path}: 已移除")
+            PYEOF
+
+            if git diff --quiet HEAD && git diff --cached --quiet; then
+              echo "无实际变更（决策可能均已失效）"
+            else
+              git add -A
+              git commit -m "fix: remediate dead submodules (replace URL / remove)
+
+            Automated remediation by Submodule Health Check
+            - Timestamp: $(date -u '+%Y-%m-%d %H:%M:%S UTC')
+
+            Co-Authored-By: github-actions[bot] <github-actions[bot]@users.noreply.github.com>"
+            fi
+            git push --force-with-lease origin "$FIX_BRANCH"
+            echo "::endgroup::"
+
+            # 只复用「本仓库 + bot 作者」的同分支 PR，防同名 fork PR 劫持
+            OWNER="${REPO%%/*}"
+            PR=""
+            for n in $(gh pr list --repo "$REPO" --head "$FIX_BRANCH" --state open \
+                       --json number --jq '.[].number' 2>/dev/null); do
+              AUTHOR=$(gh pr view "$n" --repo "$REPO" --json author --jq '.author.login' 2>/dev/null || true)
+              HEADOWN=$(gh pr view "$n" --repo "$REPO" --json headRepositoryOwner --jq '.headRepositoryOwner.login' 2>/dev/null || true)
+              if [ "$AUTHOR" = "github-actions[bot]" ] && [ "$HEADOWN" = "$OWNER" ]; then
+                PR="$n"; break
+              fi
+            done
+            if [ -z "$PR" ]; then
+              PR_URL=$(gh pr create \
+                --repo "$REPO" \
+                --head "$FIX_BRANCH" \
+                --base main \
+                --title "fix: remediate dead submodules (auto)" \
+                --body "由 submodule-health-check 自动生成的 404 子仓库处置（详情见健康检查 Issue）。注意：若含 URL 替换，替换后每周同步会跟踪其默认分支 tip。")
+              PR=$(echo "$PR_URL" | grep -o '[0-9]*$')
+            fi
+            gh pr edit "$PR" --repo "$REPO" --add-label "submodule-remediation" 2>/dev/null || true
+
+            # 供应链安全闸门：含 URL 替换的处置 PR 一律不自动合并——候选内容即使通过
+            # SHA/fork 认证，其默认分支 tip 仍可被替换者后续投毒，必须人工审批；
+            # 移除类（纯本地状态、无外部内容流入）可自动合并
+            if [ "$HAS_REPLACE" = "true" ]; then
+              echo "merged=manual" >> "$GITHUB_OUTPUT"
+              echo "🛡️ 含 URL 替换：PR #$PR 已创建并贴标签，等待人工审批合并（不自动合并）"
+              exit 0
+            fi
+
+            echo "等待 CI..."
+            gh pr wait "$PR" --repo "$REPO" --interval 15 --timeout 900 || echo "等待 CI 超时"
+
+            AUTHOR=$(gh pr view "$PR" --repo "$REPO" --json author --jq '.author.login' 2>/dev/null || true)
+            HEADOWN=$(gh pr view "$PR" --repo "$REPO" --json headRepositoryOwner --jq '.headRepositoryOwner.login' 2>/dev/null || true)
+            if [ "$AUTHOR" != "github-actions[bot]" ] || [ "$HEADOWN" != "$OWNER" ]; then
+              echo "❌ PR #$PR 非 bot 分支（疑似同名 fork PR 劫持），拒绝合并并关闭"
+              gh pr close "$PR" --repo "$REPO" \
+                --comment "非 github-actions[bot] 的同名分支 PR，自动关闭以防护供应链" \
+                --delete-branch || true
+              exit 1
+            fi
+
+            STATE=$(gh pr view "$PR" --repo "$REPO" --json mergeable,mergeStateStatus \
+                      --jq '"\(.mergeable) \(.mergeStateStatus)"' 2>/dev/null || echo "UNKNOWN UNKNOWN")
+            MERGEABLE=${STATE%% *}; STATUS=${STATE#* }
+            echo "attempt=$attempt 合并前状态: $STATE"
+            # 严格门：仅 MERGEABLE + CLEAN；UNKNOWN/HAS_HOOKS/BLOCKED 一律不合并（fail-closed）
+            if [ "$MERGEABLE" = "MERGEABLE" ] && [ "$STATUS" = "CLEAN" ]; then
+              if gh pr merge "$PR" --repo "$REPO" --squash --delete-branch; then
+                echo "merged=true" >> "$GITHUB_OUTPUT"
+                echo "✅ 修复 PR #$PR 已合并"
+                exit 0
+              fi
+            fi
+            echo "第 $attempt 次未满足严格合并条件（$STATE）"
+          done
+
+          echo "merged=false" >> "$GITHUB_OUTPUT"
+          echo "❌ 修复 PR 两次尝试均未合并，保留待人工/下轮处理"
+          exit 1
+
+      - name: 处置结果回写 Issue
+        if: always() && steps.analyze.outputs.has_decisions == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGED: ${{ steps.apply.outputs.merged }}
+        run: |
+          ISSUE=$(gh issue list --repo "$REPO" --state open --label "submodule-health" \
+                    --json number --jq '.[0].number' 2>/dev/null || true)
+          if [ "$MERGED" = "true" ]; then
+            MERGE_NOTE="✅ 处置 PR 已合并到 main，已触发立即复检；复检全绿后本 Issue 将自动关闭。"
+          elif [ "$MERGED" = "manual" ]; then
+            MERGE_NOTE="🛡️ 处置包含 URL 替换（供应链敏感）：处置 PR 已创建并贴标签 \`submodule-remediation\`，**等待人工审批合并**；人工合并后由下次健康检查自动复检并关单。"
+          else
+            MERGE_NOTE="⚠️ 处置 PR 未能自动合并（存在 open 的 ${FIX_BRANCH} 分支与 PR），请人工确认。"
+          fi
+          {
+            echo "## 🤖 404 子仓库自动处置结果"
+            echo ""
+            echo "$MERGE_NOTE"
+            echo ""
+            cat remediate-notes.md
+          } > remediate-comment.md
+          if [ -n "$ISSUE" ] && [ "$ISSUE" != "null" ]; then
+            gh issue comment "$ISSUE" --repo "$REPO" --body-file remediate-comment.md
+          else
+            # 独立标签：不带 submodule-health，避免健康报告更新器覆写本处置记录
+            gh label create "submodule-remediation" --description "404 子仓库自动处置记录" --repo "$REPO" 2>/dev/null || true
+            gh issue create --repo "$REPO" \
+              --title "🤖 404 子仓库自动处置记录" \
+              --body-file remediate-comment.md \
+              --label "submodule-remediation" || true
+          fi
+
+      - name: 合并成功后触发立即复检
+        if: steps.apply.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/$REPO/dispatches" \
+            -f event_type="submodule-health-recheck" \
+            --method POST && echo "已触发复检"

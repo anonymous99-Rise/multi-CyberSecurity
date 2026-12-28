@@ -102,6 +102,8 @@ const SUBMODULE_DESC = {
   "external/dsh-pentest": "DSH 渗透模式插件（pentest_* 工具链）",
   "external/dsh-infinite-gen-4": "DSH 红队评测破甲插件",
   "external/dsh-redteam-model": "DSH 红队模型研究",
+  "external/frameworks/ARTEX-Ultra": "自主渗透测试 AI 框架（策略门控 + 全程审计，AGPL-3.0）",
+  "external/frameworks/artex-arsenal-kit": "ARTEX 官方升级套件（skills/工具/MCP presets/hardening）",
   "vendor/burp-mcp": "Burp Suite MCP Server",
   "vendor/redteam-mcp": "红队 Agent MCP",
   "vendor/codegraph": "代码分析工具（MCP 集成）",

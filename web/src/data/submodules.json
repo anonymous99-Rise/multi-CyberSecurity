@@ -5,8 +5,8 @@
     "url": "https://github.com/wgpsec/AboutSecurity.git",
     "group": "external",
     "desc": "安全工具集合",
-    "skill_md": 249,
-    "md_total": 1353,
+    "skill_md": 250,
+    "md_total": 1345,
     "kind": "skills"
   },
   {
@@ -16,7 +16,7 @@
     "group": "external",
     "desc": "Agent 编排框架",
     "skill_md": 0,
-    "md_total": 325,
+    "md_total": 330,
     "kind": "knowledge"
   },
   {
@@ -26,7 +26,7 @@
     "group": "external",
     "desc": "Agent 编排框架（中文）",
     "skill_md": 0,
-    "md_total": 327,
+    "md_total": 380,
     "kind": "knowledge"
   },
   {
@@ -35,9 +35,29 @@
     "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills.git",
     "group": "external",
     "desc": "全面安全评估技能（817+ / 29 领域）",
-    "skill_md": 820,
+    "skill_md": 818,
     "md_total": 2588,
     "kind": "skills"
+  },
+  {
+    "name": "artex-arsenal-kit",
+    "path": "external/frameworks/artex-arsenal-kit",
+    "url": "https://github.com/JoasASantos/artex-arsenal-kit.git",
+    "group": "external",
+    "desc": "ARTEX 官方升级套件（skills/工具/MCP presets/hardening）",
+    "skill_md": null,
+    "md_total": null,
+    "kind": null
+  },
+  {
+    "name": "ARTEX-Ultra",
+    "path": "external/frameworks/ARTEX-Ultra",
+    "url": "https://github.com/anonymous99-Rise/ARTEX-Ultra.git",
+    "group": "external",
+    "desc": "自主渗透测试 AI 框架（策略门控 + 全程审计，AGPL-3.0）",
+    "skill_md": null,
+    "md_total": null,
+    "kind": null
   },
   {
     "name": "CkSKILLS",
@@ -45,8 +65,8 @@
     "url": "https://github.com/zhaji2333/CkSKILLS.git",
     "group": "external",
     "desc": "SRC 挖洞技能体系 + hunts 线索板",
-    "skill_md": 21,
-    "md_total": 36,
+    "skill_md": 18,
+    "md_total": 1221,
     "kind": "skills"
   },
   {
@@ -56,7 +76,7 @@
     "group": "external",
     "desc": "Bug Hunting / Red Team 技能包（71+）",
     "skill_md": 83,
-    "md_total": 187,
+    "md_total": 192,
     "kind": "skills"
   },
   {
@@ -86,17 +106,17 @@
     "group": "external",
     "desc": "CVE 监控与推送",
     "skill_md": 0,
-    "md_total": 6,
+    "md_total": 23,
     "kind": "knowledge"
   },
   {
     "name": "CyberStrikeAI",
     "path": "external/CyberStrikeAI",
-    "url": "https://github.com/AIPentest/CyberStrikeAI.git",
+    "url": "https://github.com/anonymous99-Rise/CyberStrikeAI.git",
     "group": "external",
     "desc": "AI 原生安全操作平台（Eino + MCP + RAG）",
     "skill_md": 24,
-    "md_total": 141,
+    "md_total": 159,
     "kind": "skills"
   },
   {
@@ -105,9 +125,9 @@
     "url": "https://github.com/Dest1ny-Sec/Des-CTF-Knowledge.git",
     "group": "external",
     "desc": "CTF 知识库：Web 漏洞深度文 + 历年大赛 WP + Payload 速查",
-    "skill_md": 0,
-    "md_total": 1209,
-    "kind": "knowledge"
+    "skill_md": 1,
+    "md_total": 1113,
+    "kind": "skills"
   },
   {
     "name": "Desinter_scan",
@@ -125,9 +145,9 @@
     "url": "https://github.com/Minglink/dsh-infinite-gen-4.git",
     "group": "external",
     "desc": "DSH 红队评测破甲插件",
-    "skill_md": 0,
-    "md_total": 6,
-    "kind": "knowledge"
+    "skill_md": 8,
+    "md_total": 135,
+    "kind": "skills"
   },
   {
     "name": "dsh-pentest",
@@ -136,7 +156,7 @@
     "group": "external",
     "desc": "DSH 渗透模式插件（pentest_* 工具链）",
     "skill_md": 0,
-    "md_total": 10,
+    "md_total": 9,
     "kind": "knowledge"
   },
   {
@@ -156,7 +176,7 @@
     "group": "external",
     "desc": "逆向 / CTF / 渗透技能路由包",
     "skill_md": 89,
-    "md_total": 445,
+    "md_total": 467,
     "kind": "skills"
   },
   {
@@ -166,7 +186,7 @@
     "group": "external",
     "desc": "漏洞 PoC 库",
     "skill_md": 0,
-    "md_total": 896,
+    "md_total": 990,
     "kind": "knowledge"
   },
   {
@@ -176,7 +196,7 @@
     "group": "standards",
     "desc": "OWASP Top 10 标准",
     "skill_md": 0,
-    "md_total": 711,
+    "md_total": 727,
     "kind": "knowledge"
   },
   {
@@ -185,9 +205,9 @@
     "url": "https://github.com/PortSwigger/mcp-server.git",
     "group": "vendor",
     "desc": "Burp Suite MCP Server",
-    "skill_md": 0,
-    "md_total": 1,
-    "kind": "knowledge"
+    "skill_md": 1,
+    "md_total": 2,
+    "kind": "skills"
   },
   {
     "name": "codegraph",
@@ -196,7 +216,7 @@
     "group": "vendor",
     "desc": "代码分析工具（MCP 集成）",
     "skill_md": 2,
-    "md_total": 93,
+    "md_total": 100,
     "kind": "skills"
   },
   {

@@ -24,11 +24,15 @@
 ## 目录结构规范
 
 ```
-external/                    # 外部引用的独立项目
+external/                    # 外部引用的独立项目（2026-12 起新增子仓库按分类存放，存量迁移见「分类规划」）
+├── frameworks/              # AI 安全框架运行时及官方配套（新分类）
+│   ├── ARTEX-Ultra/         # 自主渗透测试框架（Go+Next.js，策略门控+全程审计，AGPL-3.0，markmini1234/ARTEX-Ultra 的 fork）
+│   └── artex-arsenal-kit/   # ARTEX 官方升级套件（skills/custom-tools/MCP presets/hardening，JoasASantos）
 ├── reverse-skill/           # 逆向/渗透技能路由包
 ├── agency-agents-zh/        # Agent 编排框架
+├── agency-agents/           # Agent 编排框架（英文版）
 ├── AboutSecurity/           # 安全工具集合
-├── CyberStrikeAI/           # AI原生安全操作平台 (Eino+MCP+RAG)
+├── CyberStrikeAI/           # AI原生安全操作平台 (Eino+MCP+RAG)（存量，拟迁 frameworks/）
 ├── CkSKILLS/                # SRC 挖洞技能体系 (.agents/skills + hunts)
 ├── dsh-pentest/             # DeepSeek Harness 渗透模式插件 (pentest_*)
 ├── dsh-infinite-gen-4/      # DSH 红队评测破甲插件
@@ -49,11 +53,24 @@ scripts/                     # 仓库维护脚本 (我们维护)
 └── ...
 
 .github/workflows/           # 子仓库自动化（以工作流承载，无独立 py 脚本）
-├── submodule-sync.yml         # 每周同步子仓库到最新并自动开 PR
-├── submodule-health-check.yml # 每日检查全部子仓库可达性（直接解析 .gitmodules）
-├── submodule-report.yml       # 生成子仓库状态报告
-└── update-submodules.yml      # 手动触发子仓库更新
+├── submodule-sync.yml         # 每周同步子仓库到最新（滚动分支逐个更新，CI 后自动合并）
+├── submodule-health-check.yml # 每日可达性检查 + 404 自动处置（fork 替换需人工审批/移除自动合并）
+├── submodule-report.yml       # 生成子仓库状态报告与 external-skills.json
+└── update-submodules.yml      # 手动触发子仓库更新（复用同步滚动分支）
 ```
+
+### 分类规划（2026-12 起，新子仓库按此存放）
+
+| 分类目录 | 定位 | 存量迁移计划（发版后单独 PR 执行） |
+|----------|------|----------------------------------|
+| `external/frameworks/` | AI 安全框架运行时及官方配套 | CyberStrikeAI |
+| `external/skills/` | 技能/方法论集合（拟） | CkSKILLS、Claude-BugHunter、Anthropic-Cybersecurity-Skills、reverse-skill、Claude-Red、cnvd-skill |
+| `external/knowledge/` | 知识库/资料集（拟） | AboutSecurity、Vulnerability-Wiki-PoC、Des-CTF-Knowledge、dsh-redteam-model |
+| `external/integrations/` | 平台/工具链集成（拟） | agency-agents(-zh)、dsh-pentest、dsh-infinite-gen-4、Desinter_scan |
+| `vendor/` | 本仓库深度使用的平台件（保持不动） | — |
+| `standards/` | 标准知识库（保持不动） | — |
+
+> 迁移用 `git mv` + `.gitmodules` path 更新 + 全仓引用扫描（docs/agents/web 数据），单独 PR；上表为拟定归档，迁移时逐个确认。
 
 ---
 
@@ -145,6 +162,8 @@ Agent → 查询 external/<kb>/README.md → 获取知识
 | cnvd-skill | 挖洞工作流工具包 | `skills/cnvd/SKILL.md` 手册 + `tools/scripts/` 脚本链 | ✅ 活跃 |
 | Desinter_scan | 信息收集工具链 | `run.py` + `collectors/` 独立调用 | ✅ 活跃 |
 | Des-CTF-Knowledge | CTF 知识库 | 知识检索/引用（非 SKILL.md 形态） | ✅ 活跃 |
+| ARTEX-Ultra（`frameworks/`） | AI 安全框架运行时（策略门控多智能体渗透，AGPL-3.0） | 运行时集成（HTTP API） + 技能参考 | ✅ 活跃 |
+| artex-arsenal-kit（`frameworks/`） | ARTEX 官方升级套件（skills/custom-tools/MCP presets/hardening） | 技能与配置参考 | ✅ 活跃 |
 
 ---
 
@@ -165,7 +184,7 @@ Agent → 查询 external/<kb>/README.md → 获取知识
 
 ## 相关文件
 
-- [`.gitmodules`](.gitmodules) - 子仓库配置（19 个子仓库）
+- [`.gitmodules`](.gitmodules) - 子仓库配置（23 个子仓库）
 - [`SUBMODULE_REPORT.md`](SUBMODULE_REPORT.md) - 子仓库状态汇总报告（`submodule-report.yml` 每周一/四生成并自动开 PR）
 - [`submodule-sync-report.md`](submodule-sync-report.md) - 同步报告
 - [`submodule-status.txt`](submodule-status.txt) / [`submodule-paths.txt`](submodule-paths.txt) - 状态与路径清单

@@ -9,10 +9,18 @@ on:
     - cron: '0 10 * * 1,4'
   workflow_dispatch:
   repository_dispatch:
+    # 白名单：避免其它 dispatch（如 update-submodules / 复检）顺带触发本工作流
+    types: [submodule-report]
 
 permissions:
   contents: write
   pull-requests: write
+
+# 与 submodule-sync / update-submodules / submodule-health-check 共用全局串行组，
+# 避免多个 bot 写运行交错产生相互冲突的分支
+concurrency:
+  group: submodule-writes
+  cancel-in-progress: false
 
 jobs:
   generate-report:
@@ -241,12 +249,19 @@ jobs:
           Co-Authored-By: github-actions[bot] <github-actions[bot]@users.noreply.github.com>"
           git push --force-with-lease origin "$BRANCH" || { echo "推送失败"; exit 1; }
 
-          EXISTING=$(gh pr list \
-            --repo anonymous99-Rise/multi-CyberSecurity \
-            --head "$BRANCH" \
-            --state open \
-            --json number \
-            --jq '.[0].number' 2>/dev/null || true)
+          # 只复用「本仓库 + bot 作者」的同分支 PR，防同名 fork PR 劫持
+          EXISTING=""
+          for n in $(gh pr list \
+                --repo anonymous99-Rise/multi-CyberSecurity \
+                --head "$BRANCH" \
+                --state open \
+                --json number --jq '.[].number' 2>/dev/null); do
+            AUTHOR=$(gh pr view "$n" --repo anonymous99-Rise/multi-CyberSecurity --json author --jq '.author.login' 2>/dev/null || true)
+            HEADOWN=$(gh pr view "$n" --repo anonymous99-Rise/multi-CyberSecurity --json headRepositoryOwner --jq '.headRepositoryOwner.login' 2>/dev/null || true)
+            if [ "$AUTHOR" = "github-actions[bot]" ] && [ "$HEADOWN" = "anonymous99-Rise" ]; then
+              EXISTING="$n"; break
+            fi
+          done
 
           if [ -n "$EXISTING" ] && [ "$EXISTING" != "null" ]; then
             echo "PR #$EXISTING 已存在，跳过创建"
@@ -271,26 +286,39 @@ jobs:
           fi
 
           if [ -n "$PR_TO_MERGE" ] && [ "$PR_TO_MERGE" != "null" ]; then
-            echo "自动合并 PR #$PR_TO_MERGE..."
-            gh pr merge "$PR_TO_MERGE" \
-              --repo anonymous99-Rise/multi-CyberSecurity \
-              --squash \
-              --delete-branch \
-              || echo "⚠️ 合并失败（可能有冲突或权限限制），请手动处理"
+            # bot 专属校验 + 严格 CLEAN 门（仅 MERGEABLE+CLEAN，fail-closed）
+            AUTHOR=$(gh pr view "$PR_TO_MERGE" --repo anonymous99-Rise/multi-CyberSecurity --json author --jq '.author.login' 2>/dev/null || true)
+            HEADOWN=$(gh pr view "$PR_TO_MERGE" --repo anonymous99-Rise/multi-CyberSecurity --json headRepositoryOwner --jq '.headRepositoryOwner.login' 2>/dev/null || true)
+            STATE=$(gh pr view "$PR_TO_MERGE" --repo anonymous99-Rise/multi-CyberSecurity --json mergeable,mergeStateStatus \
+                      --jq '"\(.mergeable) \(.mergeStateStatus)"' 2>/dev/null || echo "UNKNOWN UNKNOWN")
+            MERGEABLE=${STATE%% *}; STATUS=${STATE#* }
+            if [ "$AUTHOR" = "github-actions[bot]" ] && [ "$HEADOWN" = "anonymous99-Rise" ] \
+               && [ "$MERGEABLE" = "MERGEABLE" ] && [ "$STATUS" = "CLEAN" ]; then
+              echo "自动合并 PR #$PR_TO_MERGE..."
+              gh pr merge "$PR_TO_MERGE" \
+                --repo anonymous99-Rise/multi-CyberSecurity \
+                --squash \
+                --delete-branch \
+                || echo "⚠️ 合并失败（可能有冲突或权限限制），请手动处理"
+            else
+              echo "⚠️ PR #$PR_TO_MERGE 未满足 bot 归属 + 严格合并条件（author=$AUTHOR head=$HEADOWN state=$STATE），跳过合并"
+            fi
           fi
 
-          # 自动合并历史上积压的旧报告 PR（每天新的报告会覆盖旧的，旧 PR 没有保留价值）
+          # 关闭历史积压的旧报告 PR（每天新报告基于最新 main 重新生成，旧 PR 内容已被取代，
+          # 尝试合并只会因冲突失败 —— 关闭而非合并，配合滚动分支根治积压）
+          # 注意：排除当日分支 —— 当日 PR 合并失败时仍需保留人工处理，不能被本循环误关
           for old_pr in $(gh pr list \
                             --repo anonymous99-Rise/multi-CyberSecurity \
                             --state open \
                             --json number,headRefName \
-                            --jq '.[] | select(.headRefName | startswith("docs/submodule-report-")) | .number' 2>/dev/null); do
-            echo "自动合并积压 PR #$old_pr..."
-            gh pr merge "$old_pr" \
+                            --jq ".[] | select(.headRefName != \"${BRANCH}\" and (.headRefName | startswith(\"docs/submodule-report-\"))) | .number" 2>/dev/null); do
+            echo "关闭积压 PR #$old_pr..."
+            gh pr close "$old_pr" \
               --repo anonymous99-Rise/multi-CyberSecurity \
-              --squash \
+              --comment "已被最新报告取代（报告始终从最新 main 重新生成，旧 PR 无合并价值）" \
               --delete-branch \
-              || echo "⚠️ PR #$old_pr 合并失败，请手动处理"
+              || echo "⚠️ PR #$old_pr 关闭失败，请手动处理"
           done
 
           # 清理历史报告分支：已合并/已关闭且无 open PR 的 docs/submodule-report-* 分支

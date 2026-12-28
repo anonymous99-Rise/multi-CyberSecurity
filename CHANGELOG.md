@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### ✨ 新增（子仓库自动化运维）
+
+- **404 子仓库自动修复**：`submodule-health-check.yml` 检测到 404 后在同一运行内自动处置——先双重验死（GitHub API + `git ls-remote`，URL scheme 白名单防 `ext::` 传输注入），再经 Search API 搜索同名候选（候选须通过当前 gitlink SHA 存在性验证（内容寻址同源证明，防 typosquat）+ GitHub fork 认证优先 + 近 180 天有 push + 非 archived，防「重推冒充」与死仓库），**通过则替换 URL 但替换类 PR 只创建不自动合并、挂 `submodule-remediation` 标签等人工审批（供应链安全：候选默认分支 tip 不可被机器信任）**；候选全部未通过才移除子仓库（移除类纯本地状态，可自动合并）；处置结果回写健康检查 Issue，全部恢复正常时自动关闭 Issue
+- **bot PR 冲突根治（滚动分支）**：`submodule-sync.yml` / `submodule-report.yml` / `update-submodules.yml` 统一改为固定滚动分支——每次运行从最新 main 重新生成 + force-push，同一 PR 永远是「最新 main + 一个生成提交」，冲突在结构上不可能发生；被取代的旧 PR 自动关闭（此前合并已过时报告 PR 的做法是 #11/#13/#14 冲突积压的根因）；四个写工作流共用 `concurrency: submodule-writes` 全局串行。安全加固：PR 复用与合并均校验 `author=github-actions[bot]` + `headRepositoryOwner=本仓库`（防同名 fork PR 被自动合并进 main），合并门严格 `MERGEABLE+CLEAN`（fail-closed，UNKNOWN/BLOCKED 不再放行）；`repository_dispatch` 加 types 白名单避免交叉触发
+- **同步弹性化**：`submodule-sync.yml` 子模块逐个 `update --remote`，单个 404 不再炸掉整轮周同步；删除 push 触发的 merge-only 任务（另一冲突来源）
+- `external/CyberStrikeAI` URL：`AIPentest/CyberStrikeAI`（已 404 删除）→ `anonymous99-Rise/CyberStrikeAI`（其 fork 网络，gitlink `dfe4540` 已验证存在于新库），README 同步
+- **新增子仓库（`external/frameworks/` 新分类）**：`ARTEX-Ultra`（自主渗透测试 AI 框架，Go+Next.js，策略门控+全程审计，AGPL-3.0，markmini1234/ARTEX-Ultra 的 fork）与 `artex-arsenal-kit`（ARTEX 官方升级套件：skills/custom-tools/MCP presets/hardening，JoasASantos）；子仓库总数 21→23；`SUBMODULE_STRATEGY.md` 增加分类规划表（frameworks/skills/knowledge/integrations），存量 21 个的目录迁移拟发版后单独 PR 执行
+- 处置健壮性（review 驱动）：搜索/commits API 瞬时失败（403/网络异常）按「证据不足」跳过本轮而非移除（fail-closed）；`ls-remote` 超时捕获；移除前检查 path 仍在索引（防基于旧 main 的决策误删）；处置记录 Issue 改用独立 `submodule-remediation` 标签（防健康报告覆写），全绿时两类 Issue 一并关闭；报告清理循环排除当日分支（防误关刚创建的报告 PR）
+- docs: 新增 `docs/ROADMAP.md`（5.x 规划：CLI 统一 / claude-mem + Obsidian 记忆与知识库体系 / framework 瘦身待决策 / 存量子仓库分类迁移状态）
+
 ### 🐛 修复
 
 #### 数据完整性：模块 24 丢失的 6 个 skill 已恢复

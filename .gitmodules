@@ -36,7 +36,7 @@
 	url = https://github.com/OWASP/Top10.git
 [submodule "external/CyberStrikeAI"]
 	path = external/CyberStrikeAI
-	url = https://github.com/AIPentest/CyberStrikeAI.git
+	url = https://github.com/anonymous99-Rise/CyberStrikeAI.git
 [submodule "external/CkSKILLS"]
 	path = external/CkSKILLS
 	url = https://github.com/zhaji2333/CkSKILLS.git
@@ -61,3 +61,9 @@
 [submodule "external/Des-CTF-Knowledge"]
 	path = external/Des-CTF-Knowledge
 	url = https://github.com/Dest1ny-Sec/Des-CTF-Knowledge.git
+[submodule "external/frameworks/ARTEX-Ultra"]
+	path = external/frameworks/ARTEX-Ultra
+	url = https://github.com/anonymous99-Rise/ARTEX-Ultra.git
+[submodule "external/frameworks/artex-arsenal-kit"]
+	path = external/frameworks/artex-arsenal-kit
+	url = https://github.com/JoasASantos/artex-arsenal-kit.git

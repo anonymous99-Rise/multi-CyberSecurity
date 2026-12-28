@@ -1,9 +1,15 @@
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
+
+# 字段清单以 tools/validate_skills.py 为唯一事实来源，避免两份清单漂移
+from validate_skills import REQUIRED_FIELDS
 
 def lint_skill_files(root_dir):
     errors = []
-    required_fields = ['id', 'title', 'category', 'difficulty']
+    required_fields = REQUIRED_FIELDS
     
     for root, dirs, files in os.walk(root_dir):
         if 'skills' in dirs:

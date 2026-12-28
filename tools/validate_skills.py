@@ -69,4 +69,18 @@ def main():
     print('All skills pass validation!')
 
 if __name__ == '__main__':
+    import sys
+    if len(sys.argv) >= 3 and sys.argv[1] == '--file':
+        p = Path(sys.argv[2]).resolve()
+        root = Path(__file__).resolve().parent.parent
+        is_skill = (p.parent.name == 'skills' and p.parent.parent.parent == root
+                    and p.parent.parent.name[:1].isdigit() and p.name != 'README.md')
+        if not is_skill:
+            raise SystemExit(0)
+        err, _ = validate_file(p)
+        if err:
+            print(f'FAIL: {p}', file=sys.stderr)
+            print(f'  {err}', file=sys.stderr)
+            raise SystemExit(2)
+        raise SystemExit(0)
     main()
